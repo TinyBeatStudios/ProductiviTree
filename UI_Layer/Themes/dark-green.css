@@ -1,0 +1,32 @@
+:root {
+    --page-background: #202923;
+    --page-background-end: #27332B;
+    --text-primary: #DDE7D8;
+    --text-muted: #A9B8A4;
+    --surface: #303B33;
+    --surface-muted: #3A493D;
+    --surface-soft: #344237;
+    --surface-highlight: #3B4B3E;
+    --surface-base: #2C382F;
+    --border: #4A5C4D;
+    --border-soft: #405344;
+    --accent: #86A978;
+    --accent-strong: #6F9163;
+    --progress-track: #46564A;
+    --input-background: #27322A;
+    --input-border: #526653;
+    --button-primary: #405A45;
+    --button-primary-hover: #4B684F;
+    --button-primary-text: #F3F7EF;
+    --button-warning: #4C5944;
+    --button-warning-border: #637354;
+    --button-warning-hover: #58674D;
+    --button-warning-text: #E0E9D9;
+    --button-danger: #57483D;
+    --button-danger-border: #75604F;
+    --button-danger-hover: #665545;
+    --button-danger-text: #E6D3BE;
+    --navbar-background: #1C251F;
+    --panel-shadow: rgba(0, 0, 0, 0.22);
+    --focus-shadow: rgba(134, 169, 120, 0.3);
+}

@@ -11,25 +11,19 @@
             min-height: 100%;
             background: linear-gradient(
                 145deg,
-                #EAF2E3,
-                #DCE8D4
+                var(--page-background),
+                var(--page-background-end)
             ) !important;
             background-attachment: fixed !important;
-        }
-
-        body .body-content {
-            background-color: transparent !important;
         }
 
         /* Dashboard color palette */
 
         .pomodoro-dashboard {
-            --forest: #31573D;
-            --sage: #E5EDDF;
-            --cream: #FAFCF6;
-            --leaf: #83AE60;
-            --muted: #526E50;
-            --earth: #EBDDD0;
+            --forest: var(--text-primary);
+            --cream: var(--surface);
+            --leaf: var(--accent);
+            --muted: var(--text-muted);
 
             max-width: 1100px;
             margin: 30px auto;
@@ -65,11 +59,11 @@
 
         .pomodoro-panel {
             background-color: var(--cream);
-            border: 1px solid #D5E1CC;
+            border: 1px solid var(--border);
             border-radius: 20px;
             padding: 25px;
             margin-bottom: 20px;
-            box-shadow: 0 5px 15px rgba(49, 87, 61, 0.07);
+            box-shadow: 0 5px 15px var(--panel-shadow);
         }
 
         /* Collapsible timer settings */
@@ -114,7 +108,7 @@
         /* Timer duration guidelines */
 
         .timer-guidelines {
-            background-color: #EAF1E3;
+            background-color: var(--surface-soft);
             border-left: 4px solid var(--leaf);
             border-radius: 10px;
             padding: 15px 18px;
@@ -140,9 +134,9 @@
         }
 
         .pomodoro-dashboard .form-control {
-            background-color: #FFFFFF;
+            background-color: var(--input-background);
             color: var(--forest);
-            border: 1px solid #C8D8BD;
+            border: 1px solid var(--input-border);
             border-radius: 10px;
             margin-top: 6px;
             padding: 10px;
@@ -150,7 +144,7 @@
 
         .pomodoro-dashboard .form-control:focus {
             border-color: var(--forest);
-            box-shadow: 0 0 0 3px rgba(131, 174, 96, 0.2);
+            box-shadow: 0 0 0 3px var(--focus-shadow);
         }
 
         /* Productivity tree */
@@ -168,8 +162,8 @@
             border-radius: 50%;
             background: radial-gradient(
                 circle,
-                #E5EED8 0%,
-                #F3F7ED 60%,
+                var(--surface-highlight) 0%,
+                var(--surface-base) 60%,
                 transparent 75%
             );
             display: flex;
@@ -203,14 +197,14 @@
             max-width: 320px;
             height: 8px;
             margin: 0 auto;
-            background-color: #DCE8D3;
+            background-color: var(--progress-track);
             border-radius: 20px;
             overflow: hidden;
         }
 
         .tree-growth-fill {
             height: 100%;
-            background: linear-gradient(90deg, #83AE60, #527E42);
+            background: linear-gradient(90deg, var(--accent), var(--accent-strong));
             border-radius: 20px;
             transition: width 0.4s ease;
         }
@@ -224,7 +218,7 @@
 
         .garden-divider {
             border: 0;
-            border-top: 1px solid #DCE5D4;
+            border-top: 1px solid var(--border-soft);
             margin: 25px auto;
             width: 85%;
         }
@@ -244,7 +238,7 @@
             display: inline-block;
             font-size: 16px;
             font-weight: 600;
-            background-color: #E5EDDF;
+            background-color: var(--surface-muted);
             color: var(--forest);
             padding: 8px 20px;
             border-radius: 25px;
@@ -278,35 +272,35 @@
 
         .pomodoro-dashboard .btn-primary,
         .pomodoro-dashboard .btn-success {
-            background-color: #31573D;
-            border-color: #31573D;
-            color: #FFFFFF;
+            background-color: var(--button-primary);
+            border-color: var(--button-primary);
+            color: var(--button-primary-text);
         }
 
         .pomodoro-dashboard .btn-primary:hover,
         .pomodoro-dashboard .btn-success:hover {
-            background-color: #24452F;
-            border-color: #24452F;
+            background-color: var(--button-primary-hover);
+            border-color: var(--button-primary-hover);
         }
 
         .pomodoro-dashboard .btn-warning {
-            background-color: #E4EBD9;
-            border-color: #CBD9BF;
-            color: #31573D;
+            background-color: var(--button-warning);
+            border-color: var(--button-warning-border);
+            color: var(--button-warning-text);
         }
 
         .pomodoro-dashboard .btn-warning:hover {
-            background-color: #D1DFC5;
+            background-color: var(--button-warning-hover);
         }
 
         .pomodoro-dashboard .btn-danger {
-            background-color: #EBDDD0;
-            border-color: #DCC6B2;
-            color: #684C35;
+            background-color: var(--button-danger);
+            border-color: var(--button-danger-border);
+            color: var(--button-danger-text);
         }
 
         .pomodoro-dashboard .btn-danger:hover {
-            background-color: #DFCAB7;
+            background-color: var(--button-danger-hover);
         }
 
         .pomodoro-dashboard .btn:disabled {
@@ -318,13 +312,13 @@
             height: 10px;
             margin: 20px auto;
             width: 85%;
-            background-color: #DFE8D5;
+            background-color: var(--progress-track);
             border-radius: 20px;
             overflow: hidden;
         }
 
         .pomodoro-dashboard .progress-bar {
-            background-color: #83AE60 !important;
+            background-color: var(--accent) !important;
             border-radius: 20px;
         }
 
@@ -382,8 +376,8 @@
         }
 
         .sound-option {
-            background-color: #E5EDDF;
-            border: 2px solid #D5E1CC;
+            background-color: var(--surface-muted);
+            border: 2px solid var(--border);
             border-radius: 18px;
             padding: 25px 15px;
             color: var(--forest);
@@ -394,16 +388,16 @@
         }
 
         .sound-option:hover {
-            background-color: #D5E4CC;
+            background-color: var(--surface-highlight);
         }
 
         .sound-option.active {
-            background-color: #D5E4CC;
-            border-color: #527E42;
+            background-color: var(--surface-highlight);
+            border-color: var(--accent-strong);
         }
 
         .sound-option:focus-visible {
-            outline: 2px solid #31573D;
+            outline: 2px solid var(--text-primary);
             outline-offset: 4px;
         }
 
@@ -429,7 +423,7 @@
         .sound-player {
             margin-top: 25px;
             padding: 20px;
-            background-color: #EAF1E3;
+            background-color: var(--surface-soft);
             border-radius: 15px;
         }
 

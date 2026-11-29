@@ -17,7 +17,7 @@
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
     <style>
-        #hood { border-radius: 50%; color:saddlebrown; border-color:AccentColor }
+        #hood { border-radius: 50%; color: var(--text-primary); border-color: var(--border); }
     </style>
 
 </head>

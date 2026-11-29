@@ -1,1 +1,50 @@
-﻿/* Default Theme, no changes*/
+﻿:root {
+    --bs-body-color: #31573D;
+    --bs-body-color-rgb: 49, 87, 61;
+    --bs-body-bg: #EAF2E3;
+    --bs-body-bg-rgb: 234, 242, 227;
+    --bs-dark-rgb: 49, 87, 61;
+    --page-background: #EAF2E3;
+    --page-background-end: #DCE8D4;
+    --text-primary: #31573D;
+    --text-muted: #526E50;
+    --surface: #FAFCF6;
+    --surface-muted: #E5EDDF;
+    --surface-soft: #EAF1E3;
+    --surface-highlight: #E5EED8;
+    --surface-base: #F3F7ED;
+    --border: #D5E1CC;
+    --border-soft: #DCE5D4;
+    --accent: #83AE60;
+    --accent-strong: #527E42;
+    --progress-track: #DFE8D5;
+    --input-background: #FFFFFF;
+    --input-border: #C8D8BD;
+    --button-primary: #31573D;
+    --button-primary-hover: #24452F;
+    --button-primary-text: #FFFFFF;
+    --button-warning: #E4EBD9;
+    --button-warning-border: #CBD9BF;
+    --button-warning-hover: #D1DFC5;
+    --button-warning-text: #31573D;
+    --button-danger: #EBDDD0;
+    --button-danger-border: #DCC6B2;
+    --button-danger-hover: #DFCAB7;
+    --button-danger-text: #684C35;
+    --navbar-background: #31573D;
+    --panel-shadow: rgba(49, 87, 61, 0.07);
+    --focus-shadow: rgba(131, 174, 96, 0.2);
+}
+
+.form-control {
+    background-color: var(--input-background);
+    border-color: var(--input-border);
+    color: var(--text-primary);
+}
+
+.form-control:focus {
+    background-color: var(--input-background);
+    border-color: var(--accent);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.25rem var(--focus-shadow);
+}

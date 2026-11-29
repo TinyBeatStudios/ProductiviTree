@@ -191,8 +191,8 @@
     <Content Include="Sounds\Ambient\river.mp3" />
     <Content Include="Sounds\Ambient\whitenoise1.mp3" />
     <Content Include="Themes\default.css" />
-    <Content Include="Themes\dark.css" />
-    <Content Include="Themes\forest.css" />
+    <Content Include="Themes\cherry-blossom.css" />
+    <Content Include="Themes\dark-green.css" />
     <Content Include="ViewSwitcher.ascx" />
     <Content Include="Web.config" />
     <Content Include="Bundle.config" />
