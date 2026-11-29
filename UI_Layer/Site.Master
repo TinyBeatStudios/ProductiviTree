@@ -17,7 +17,11 @@
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
     <style>
-        #hood { border-radius: 50%; color:saddlebrown; border-color:AccentColor }
+        #hood { height: 20vw; border-radius: 35%; background:saddlebrown; border-color:AccentColor; top:-10vw; align-items: flex-end; justify-content: center; }
+        #QuestBookImage {
+            width: 5vw;
+            height: 5vw;
+        }
     </style>
 
 </head>
@@ -42,8 +46,9 @@
             </Scripts>
         </asp:ScriptManager>
 
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
-            <div class="container" id="hood">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm" ID="hood">
+
+            <div class="container">
                 <a class="navbar-brand" runat="server" href="~/Pomodoro">ProductiviTree Alpha Version</a>
                 <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
@@ -51,9 +56,8 @@
                 </button>
                 <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Pomodoro">Home</a></li>
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/ShopPage">Theme Shop</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Akashic">Task List</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Akashic"><asp:Image ID="QuestBookImage" runat="server" ImageUrl="~/Images/AkashicIcon.png"></asp:Image></a></li>
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/Login">Login</a></li>
                     </ul>
                 </div>
@@ -62,11 +66,11 @@
             <div class="container body-content">
                 <asp:ContentPlaceHolder ID="MainContent" runat="server">
                 </asp:ContentPlaceHolder>
-                <hr />
             </div>
     </form>
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
     </asp:PlaceHolder>
+    <hr />
 </body>
 </html>
