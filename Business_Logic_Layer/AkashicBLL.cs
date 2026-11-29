@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,28 +9,113 @@ using Data_Access_Layer;
 
 namespace Business_Logic_Layer
 {
+    public class TaskView
+    {
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public int Duration { get; set; }
+        public int BreakShort { get; set; }
+        public int BreakLong { get; set; }
+        public int Progress { get; set; }
+        public int RewardID { get; set; }
+        public int RewardAmt { get; set; }
+    }
+
+
     public class AkashicBLL
     {
-        public List<TaskData> GetRec(string userId)
-        {
-            AkashicDAL obj = new AkashicDAL();
-            var records = new List<TaskData>();
+        private readonly AkashicDAL _akashicDAL = new AkashicDAL();
 
-            return records = obj.GetRecord();
+        public class SimpleTask
+        {
+            public int TaskID { get; set; }
+            public string Name { get; set; }
         }
 
-        public bool InsertRecord(string userId, int TaskID, string Name, string Description, int TimeReq, int Progress, int RewardID)
+        public List<SimpleTask> GetNames()
         {
-            bool check = false;
+            List<SimpleTask> taskNames = new List<SimpleTask>();
+            foreach (var task in _akashicDAL.GetAllTasks())
+            {
+                taskNames.Add(new SimpleTask { TaskID = task.TaskID, Name = task.Name });
+            }
 
-            return check;
+            return taskNames; // Return the list of task names
         }
 
-        public bool UpdateRecord(string userId, string recordData)
+        public TaskView GetRec(int taskID, int userID)
         {
-            bool check = false;
+            TaskData data = _akashicDAL.GetSpecific(taskID, userID);
+            var record = new TaskView
+                {
+                    Name = data.Name,
+                    Description = data.Description,
+                    Duration = data.Duration,
+                    BreakShort = data.BreakShort,
+                    BreakLong = data.BreakLong,
+                    Progress = data.Progress,
+                    RewardID = data.RewardID,
+                    RewardAmt = data.RewardAmt
+                };
 
-            return check;
+            return record; // Return the task data record
+        }
+
+        public bool InsertTask(string userId, int TaskID, string Name, string Description, int Duration, int BreakShort, int BreakLong, int Progress, int RewardID, int userID)
+        {
+            if (Duration <= 0 && (BreakShort < 0 || BreakLong < 0) && RewardID < 0 )
+            {
+                throw new ArgumentException("Invalid input values. Duration must be greater than 0, and other values must be non-negative.");
+            }
+            
+            int RewardAmt = Duration/25; // Calculate RewardAmt based on Duration (1 reward for every 25 minutes)
+
+            var task = new TaskData
+            {
+                TaskID = TaskID,
+                Name = Name,
+                Description = Description,
+                Duration = Duration,
+                BreakShort = BreakShort,
+                BreakLong = BreakLong,
+                Progress = Progress,
+                RewardID = RewardID,
+                RewardAmt = RewardAmt
+            };
+
+            if (1 == _akashicDAL.InsertRecord(task, userID)) { return true; }
+                return false;
+        }
+
+        public bool EditTask(int TaskID, string Name, string Description, int Duration, int BreakShort, int BreakLong, int Progress, int RewardID, int userID)
+        {
+            if (Duration <= 0 && (BreakShort < 0 || BreakLong < 0) && RewardID < 0)
+            {
+                throw new ArgumentException("Invalid input values. Duration must be greater than 0, and other values must be non-negative.");
+            }
+            int RewardAmt = Duration / 25; // Calculate RewardAmt based on Duration (1 reward for every 25 minutes)
+            var task = new TaskData
+            {
+                TaskID = TaskID,
+                Name = Name,
+                Description = Description,
+                Duration = Duration,
+                BreakShort = BreakShort,
+                BreakLong = BreakLong,
+                Progress = Progress,
+                RewardID = RewardID,
+                RewardAmt = RewardAmt
+            };
+            if (1 == _akashicDAL.EditRecord(task, Progress, userID)) { return true; }
+            return false;
+        }
+
+        public bool AutoUpdateTask(int TaskID, int Progress, int userID)
+        {
+            if (Progress > 100) { return false; } //something went wrong, progress should not exceed 100%
+
+            if (1 == _akashicDAL.AutoUpdateRecord(TaskID, Progress, userID)) { return true; }
+            return false;
         }
     }
 }
