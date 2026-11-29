@@ -78,6 +78,42 @@ namespace UI_Layer
         protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
+        /// imgTree control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Image imgTree;
+
+        /// <summary>
+        /// lblTreeMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTreeMessage;
+
+        /// <summary>
+        /// treeGrowthBar control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl treeGrowthBar;
+
+        /// <summary>
+        /// lblTreeGrowth control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTreeGrowth;
+
+        /// <summary>
         /// lblMode control.
         /// </summary>
         /// <remarks>

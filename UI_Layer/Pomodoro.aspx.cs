@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Web.UI;
 
 namespace UI_Layer
@@ -240,6 +239,64 @@ namespace UI_Layer
             IsRunning = true;
         }
 
+        // Update the productivity tree based on completed focus sessions
+        private void UpdateTreeGrowth()
+        {
+            int growthStage = Math.Max(
+                0,
+                Math.Min(CompletedSessions, 4)
+            );
+
+            string[] treeImages =
+            {
+                "seed.png",
+                "sprout1.png",
+                "sprout2.png",
+                "tree1.png",
+                "tree2.png"
+            };
+
+            string[] treeMessages =
+            {
+                "Every great tree begins with a seed.",
+                "Your productivity is beginning to sprout!",
+                "Look how much you've grown!",
+                "Keep going! You're almost there.",
+                "Congratulations! Your tree is fully grown."
+            };
+
+            string[] treeDescriptions =
+            {
+                "A seed waiting to grow",
+                "A small sprout with two leaves",
+                "A growing seedling",
+                "A young productivity tree",
+                "A fully grown productivity tree"
+            };
+
+            // Update the tree image
+            imgTree.ImageUrl =
+                "~/Images/Pomodoro/" + treeImages[growthStage];
+
+            // Update accessibility description
+            imgTree.AlternateText =
+                treeDescriptions[growthStage];
+
+            // Update motivational message
+            lblTreeMessage.Text =
+                treeMessages[growthStage];
+
+            // Calculate tree growth percentage
+            int growthPercentage = growthStage * 25;
+
+            lblTreeGrowth.Text =
+                "Tree Growth: " + growthPercentage + "%";
+
+            // Update the tree growth progress bar
+            treeGrowthBar.Style["width"] =
+                growthPercentage + "%";
+        }
+
         // Refresh the timer and statistics
         private void UpdateDisplay()
         {
@@ -277,14 +334,20 @@ namespace UI_Layer
             btnStart.Enabled = !IsRunning;
             btnPause.Enabled = IsRunning;
 
-            btnStart.Text = RemainingSeconds < TotalSeconds
-                ? "Resume"
-                : "Start";
+            // Update the Start button label
+            btnStart.Text = IsRunning
+                ? "Running"
+                : RemainingSeconds < TotalSeconds
+                    ? "Resume"
+                    : "Start";
 
             txtFocus.Enabled = !IsRunning;
             txtShortBreak.Enabled = !IsRunning;
             txtLongBreak.Enabled = !IsRunning;
             btnSetTimer.Enabled = !IsRunning;
+
+            // Refresh the productivity tree
+            UpdateTreeGrowth();
         }
     }
 }
