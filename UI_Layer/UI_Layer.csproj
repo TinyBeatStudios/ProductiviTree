@@ -119,12 +119,16 @@
     <Content Include="Content\Site.css" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
+    <Content Include="Images\Backgrounds\Background.png" />
+    <Content Include="Images\Backgrounds\CherryBackground.png" />
+    <Content Include="Images\Backgrounds\DarkBG.png" />
     <Content Include="Images\Pomodoro\seed.png" />
     <Content Include="Images\Pomodoro\sprout1.png" />
     <Content Include="Images\Pomodoro\sprout2.png" />
     <Content Include="Images\Pomodoro\tree1.png" />
     <Content Include="Images\Pomodoro\tree2.png" />
     <Content Include="Images\Questbook.png" />
+    <Content Include="Images\TreeLogo.png" />
     <Content Include="Login.aspx" />
     <Content Include="Pomodoro.aspx" />
     <Content Include="pomodoro.js" />

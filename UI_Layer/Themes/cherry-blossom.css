@@ -29,4 +29,7 @@
     --navbar-background: #7B3F58;
     --panel-shadow: rgba(123, 63, 88, 0.08);
     --focus-shadow: rgba(217, 130, 163, 0.24);
+    --page-background-image: url("../Images/Backgrounds/CherryBackground.png");
+    --page-background-overlay-start: rgba(234, 242, 227, 0.55);
+    --page-background-overlay-end: rgba(220, 232, 212, 0.55);
 }

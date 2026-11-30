@@ -1,9 +1,9 @@
 ﻿<%@ Page Title="Theme Shop" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ShopPage.aspx.cs" Inherits="UI_Layer.ShopPage" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
-    <h2>Theme Shop</h2>
+    <h2>Welcome to the Shop!</h2>
     <p> Your Balance: <asp:Label ID="BalanceLabel" runat="server" /> coins</p>
-    <asp:Label ID="MessageLabel" runat="server" CssClass="shop-message" />
+    <asp:Label ID="MessageLabel" runat="server" CssClass="form-message" />
 
     
     <asp:Repeater ID="CategoryRepeater" runat="server" OnItemDataBound="CategoryRepeater_ItemDataBound">

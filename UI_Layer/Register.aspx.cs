@@ -14,19 +14,19 @@ namespace UI_Layer
                 string.IsNullOrWhiteSpace(email.Text) ||
                 string.IsNullOrWhiteSpace(password.Text))
             {
-                Response.Write("All fields are required.");
+                MessageLabel.Text= "All fields are required.";
                 return;
             }
 
             if (password.Text != confirm_password.Text)
             {
-                Response.Write("Passwords do not match.");
+                MessageLabel.Text = "Passwords do not match.";
                 return;
             }
 
             if (authService.UserExists(username.Text, email.Text))
             {
-                Response.Write("Username or email already exists.");
+                MessageLabel.Text = "Username or email already exists.";
                 return;
             }
 
@@ -35,7 +35,7 @@ namespace UI_Layer
             Session["UserId"] = userId;
             Session["Username"] = username.Text;
 
-            Response.Redirect("~/ShopPage.aspx");
+            Response.Redirect("~/Pomodoro.aspx");
         }
 
 

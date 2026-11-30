@@ -3,6 +3,13 @@ using System.Configuration;
 
 namespace Data_Access_Layer
 {
+    public class AuthUser
+    {
+        public int UserId { get; set; }
+        public string Username { get; set; }
+        public string PasswordHash { get; set; }
+    }
+
     public class AuthDAL
     {
         private readonly string connectionString =
@@ -61,12 +68,5 @@ namespace Data_Access_Layer
 
             }
         }
-    }
-
-    public class AuthUser
-    {
-        public int UserId { get; set; }
-        public string Username { get; set; }
-        public string PasswordHash { get; set; }
     }
 }

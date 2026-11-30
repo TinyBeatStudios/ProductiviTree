@@ -2,20 +2,31 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
 
-    <h1>Welcome to ProductiviTree!</h1>
+    <section class="auth-page">
+        <div class="auth-card">
+            <h1 class="auth-header">Welcome to ProductiviTree!</h1>
 
-    <p>Please login or create a new account if you are a new member.</p>
+            <asp:Label ID="MessageLabel" runat="server" CssClass="form-message" />
 
-    <div class="auth-container">
-        <asp:Label runat="server" AssociatedControlID="username" Text="Username:"></asp:Label>
-        <asp:TextBox ID="username" runat="server"></asp:TextBox>
-        <br />
-        <asp:Label runat="server" AssociatedControlID="password" Text="Password:"></asp:Label>
-        <asp:TextBox ID="password" runat="server" TextMode="Password"></asp:TextBox>
-        <br />
-        <asp:Button ID="loginButton" runat="server" Text="Login" OnClick="loginButton_Click"/>
-    </div>
+            <div class="auth-form">
+                <div class="auth-form-row">
+                    <asp:Label runat="server" AssociatedControlID="username" Text="Username:" />
+                    <asp:TextBox ID="username" runat="server" />
+                </div>
 
-    <p>Dont have an account? <a runat="server" href="~/Register.aspx">Register Here!</a>.</p>
+                <div class="auth-form-row">
+                    <asp:Label runat="server" AssociatedControlID="password" Text="Password:" />
+                    <asp:TextBox ID="password" runat="server" TextMode="Password" />
+                </div>
+
+                <div class="auth-form-row">
+                    <p></p>
+                    <asp:Button ID="loginButton" runat="server" Text="Login" OnClick="loginButton_Click" />
+                </div>
+            </div>
+
+            <p class="auth-footer">Don't have an account? <a runat="server" href="~/Register.aspx">Register here</a>.</p>
+        </div>
+    </section>
 
 </asp:Content>

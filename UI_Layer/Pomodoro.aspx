@@ -9,12 +9,6 @@
         html,
         body {
             min-height: 100%;
-            background: linear-gradient(
-                145deg,
-                var(--page-background),
-                var(--page-background-end)
-            ) !important;
-            background-attachment: fixed !important;
         }
 
         /* Dashboard color palette */
@@ -43,6 +37,7 @@
 
         .dashboard-heading {
             margin-bottom: 30px;
+            text-align: center;
         }
 
         .dashboard-heading h1 {
@@ -53,7 +48,7 @@
         }
 
         .dashboard-heading p {
-            color: var(--muted);
+            color: var(--forest);
             font-size: 16px;
         }
 

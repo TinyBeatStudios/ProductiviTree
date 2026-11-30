@@ -29,4 +29,7 @@
     --navbar-background: #1C251F;
     --panel-shadow: rgba(0, 0, 0, 0.22);
     --focus-shadow: rgba(134, 169, 120, 0.3);
+    --page-background-image: url("../Images/Backgrounds/DarkBG.png");
+    --page-background-overlay-start: rgb(207, 215, 202, 0.55);
+    --page-background-overlay-end: rgb(178, 189, 171, 0.55);
 }

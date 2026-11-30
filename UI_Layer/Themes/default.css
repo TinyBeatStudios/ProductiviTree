@@ -34,6 +34,9 @@
     --navbar-background: #31573D;
     --panel-shadow: rgba(49, 87, 61, 0.07);
     --focus-shadow: rgba(131, 174, 96, 0.2);
+    --page-background-image: url("../Images/Backgrounds/Background.png");
+    --page-background-overlay-start: rgba(234, 242, 227, 0.55);
+    --page-background-overlay-end: rgba(220, 232, 212, 0.55);
 }
 
 .form-control {

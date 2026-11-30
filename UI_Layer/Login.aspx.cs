@@ -12,7 +12,7 @@ namespace UI_Layer
             if (string.IsNullOrWhiteSpace(username.Text) ||
                 string.IsNullOrWhiteSpace(password.Text))
             {
-                Response.Write("Username and password are required.");
+                MessageLabel.Text = "Username and password are required.";
                 return;
             }
 
@@ -20,13 +20,13 @@ namespace UI_Layer
 
             if (user == null)
             {
-                Response.Write("Invalid username or password.");
+                MessageLabel.Text = "Invalid username or password.";
                 return;
             }
 
             Session["UserId"] = user.UserId;
             Session["Username"] = user.Username;
-            Response.Redirect("~/ShopPage.aspx");
+            Response.Redirect("~/Pomodoro.aspx");
         }
 
         protected void Page_Load(object sender, EventArgs e)
