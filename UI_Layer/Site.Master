@@ -18,9 +18,28 @@
 
     <style>
         #hood { height: 20vw; border-radius: 35%; background:saddlebrown; border-color:AccentColor; top:-10vw; align-items: flex-end; justify-content: center; }
+        @keyframes drop {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            25%{
+                opacity: 0.8;
+                transform: translateX(100px)
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(600px);
+            }
+        }
         #QuestBookImage {
             width: 5vw;
             height: 5vw;
+            animation: drop 1.5s ease-out;
+        }
+        .navbar-brand{
+            position: absolute;
+            left: 40vw;
         }
     </style>
 
@@ -55,9 +74,9 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                    <ul class="navbar-nav flew-grow-1">
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/ShopPage">Theme Shop</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Akashic"><asp:Image ID="QuestBookImage" runat="server" ImageUrl="~/Images/AkashicIcon.png"></asp:Image></a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Akashic"><asp:Image ID="QuestBookImage" runat="server" ImageUrl="~/Images/akashicicon.png"></asp:Image></a></li>
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/Login">Login</a></li>
                     </ul>
                 </div>

@@ -61,7 +61,7 @@ namespace Business_Logic_Layer
             return record; // Return the task data record
         }
 
-        public bool InsertTask(int TaskID, string Name, string Description, int Duration, int BreakShort, int BreakLong, int Progress, int RewardID, int userID)
+        public bool InsertTask(string Name, string Description, int Duration, int BreakShort, int BreakLong, int Progress, int RewardID, int userID)
         {
             if (Duration <= 0 && (BreakShort < 0 || BreakLong < 0) && RewardID < 0 )
             {
@@ -69,6 +69,9 @@ namespace Business_Logic_Layer
             }
             
             int RewardAmt = Duration/25; // Calculate RewardAmt based on Duration (1 reward for every 25 minutes)
+            
+            List<SimpleTask> taskNames = GetNames();
+            int TaskID = taskNames.Count + 1; // Assign TaskID based on the count of existing tasks
 
             var task = new TaskData
             {
@@ -84,7 +87,7 @@ namespace Business_Logic_Layer
             };
 
             if (1 == _akashicDAL.InsertRecord(task, userID)) { return true; }
-                return false;
+            else { throw new ArgumentException("Something wrong occurred while inserting the task."); }
         }
 
         public bool EditTask(int TaskID, string Name, string Description, int Duration, int BreakShort, int BreakLong, int Progress, int RewardID, int userID)
