@@ -12,6 +12,8 @@ namespace Data_Access_Layer
     {
         public string Username { get; set; }
         public int Currency { get; set; }
+        public int TotalStudyMinutes { get; set; }
+        public int CompletedFocusSessions { get; set; }
         public long LifetimeCurrency { get; set; }
     }
 
@@ -23,7 +25,7 @@ namespace Data_Access_Layer
         {
             using (var conn = new SqlConnection(ConnStr))
             using (var cmd = new SqlCommand(
-                "SELECT Username, Currency, LifetimeCurrency FROM USERS WHERE UserId = @UserId", conn))
+                "SELECT Username, Currency, TotalStudyMinutes, CompletedFocusSessions, LifetimeCurrency FROM USERS WHERE UserId = @UserId", conn))
             {
                 cmd.Parameters.AddWithValue("@UserId", userId);
                 conn.Open();
@@ -37,11 +39,26 @@ namespace Data_Access_Layer
                     {
                         Username = (string)reader["Username"],
                         Currency = Convert.ToInt32(reader["Currency"]),
+                        TotalStudyMinutes = Convert.ToInt32(reader["TotalStudyMinutes"]),
+                        CompletedFocusSessions = Convert.ToInt32(reader["CompletedFocusSessions"]),
                         LifetimeCurrency = Convert.ToInt64(reader["LifetimeCurrency"])
                     };
                 }
             }
         }
 
+        public int UpdateFocusSessions(int userId, int minutes)
+        {
+            using (var conn = new SqlConnection(ConnStr))
+            using (var cmd = new SqlCommand(
+                "UPDATE dbo.USERS SET TotalStudyMinutes = TotalStudyMinutes + @Minutes, CompletedFocusSessions = CompletedFocusSessions + 1 WHERE UserId = @UserId", conn))
+            {
+                cmd.Parameters.AddWithValue("@UserId", userId);
+                cmd.Parameters.AddWithValue("@Minutes", minutes);
+                conn.Open();
+
+                return cmd.ExecuteNonQuery();
+            }
+        }
     }
 }
