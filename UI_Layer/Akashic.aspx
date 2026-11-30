@@ -73,6 +73,7 @@
             width: 15vw;
             max-width: 200px;
             resize: none;
+            font-size: 10px;
         }
     </style>
 
@@ -109,7 +110,7 @@
                 <div class="buttondiv">
                     <asp:Button ID="newQuest" runat="server" Text="Create Quest" OnClick="NewQuest_Click" CssClass="buttons"/>
                     <asp:Button ID="view" runat="server" Text="Edit Quest" OnClick="Switch_Click" CssClass="buttons"/>
-                    <asp:Button ID="update" runat="server" Text="Save Quest" OnClick="Update_Click" CssClass="buttons"/>
+                    <asp:Button ID="update" runat="server" Text="Save Quest" OnClick="Save_Click" CssClass="buttons"/>
                 </div>
             </div>
 
@@ -118,45 +119,42 @@
                     <ContentTemplate>
                         <div id="QuestDetails" runat="server">
                             <h1>Quest Title :
-                                <asp:Label ID="QuestTitle" runat="server" Text="potato"></asp:Label>
-                                <asp:TextBox ID="editTitle" runat="server" Text="" Visible="false" CssClass="editBox"></asp:TextBox>
+                                <asp:Label ID="QuestTitle" runat="server" Text="" ></asp:Label>
+                                <asp:TextBox ID="editTitle" runat="server" Text="" Visible="false" CssClass="editBox" placeholder="Enter quest name"></asp:TextBox>
                             </h1>
 
                             <p>Quest Description: 
-                                <asp:Label ID="Description" runat="server" Text="potato"></asp:Label>
-                                <asp:TextBox ID="editDescription" runat="server" Text="" Visible="false"></asp:TextBox>
+                                <asp:Label ID="Description" runat="server" Text=""></asp:Label>
+                                <asp:TextBox ID="editDescription" runat="server" Text="" Visible="false" CssClass="editBox" placeholder="Enter quest description"></asp:TextBox>
                             </p>
                             
                             <h3>Duration: 
-                                <asp:Label ID="Duration" runat="server" Text="potato"></asp:Label>
-                                <asp:TextBox ID="editDuration" runat="server" Text="" Visible="false" CssClass="editBox"></asp:TextBox>
+                                <asp:Label ID="Duration" runat="server" Text="" ></asp:Label>
+                                <asp:TextBox ID="editDuration" runat="server" Text="" Visible="false" CssClass="editBox" placeholder="Enter duration (minutes)"></asp:TextBox>
                             </h3>
 
                             <h4>Short Breaks: 
-                                <asp:Label ID="Short" runat="server" Text="potato"></asp:Label>
-                                <asp:TextBox ID="editShort" runat="server" Text="" Visible="false" CssClass="editBox"></asp:TextBox>
+                                <asp:Label ID="Short" runat="server" Text="" ></asp:Label>
+                                <asp:TextBox ID="editShort" runat="server" Text="" Visible="false" CssClass="editBox" placeholder="Enter short break duration (minutes)"></asp:TextBox>
                             </h4>
 
                             <h4>
                                 Long Breaks:
-                                <asp:Label ID="Long" runat="server" Text="potato"></asp:Label>
-                                <asp:TextBox ID="editLong" runat="server" Text="" Visible="false" CssClass="editBox"></asp:TextBox>
+                                <asp:Label ID="Long" runat="server" Text="" ></asp:Label>
+                                <asp:TextBox ID="editLong" runat="server" Text="" Visible="false" CssClass="editBox" placeholder="Enter long break duration (minutes)"></asp:TextBox>
                             </h4>
 
-                            <h4>Reward Amount: 
-                                <asp:Label ID="Reward" runat="server" Text="potato"></asp:Label>
-                                <asp:TextBox ID="editReward" runat="server" Text="" Visible="false" CssClass="editBox"></asp:TextBox>
+                            <h4>Reward: 
+                                <asp:Label ID="Reward" runat="server" Text="" ></asp:Label>
+                                <asp:TextBox ID="editReward" runat="server" Text="" Visible="false" CssClass="editBox" placeholder="Enter reward type"></asp:TextBox>
                             </h4>
 
-                            <h4>Reward Type: 
-                                <asp:Label ID="Type" runat="server" Text="potato"></asp:Label>
-                                <asp:TextBox ID="editType" runat="server" Text="" Visible="false" CssClass="editBox"></asp:TextBox>
-
-                            </h4>
                         </div>
                     </ContentTemplate>
                 </asp:UpdatePanel>
                 
+                <asp:Label ID="message" runat="server" Text="Error Message" Visible="false" style="color: red;"></asp:Label>
+
             </div>
         </div>
     </main>

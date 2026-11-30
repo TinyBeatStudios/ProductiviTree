@@ -58,24 +58,18 @@ namespace UI_Layer
 
         }
 
-        //protected override void OnPreRender(EventArgs e)
-        //{
-        //    base.OnPreRender(e);
-        //    ApplyDropAnimation();
-        //}
-
-        //private void ApplyDropAnimation()
-        //{
-        //     if (Session["drop"] != null && Session["drop"].ToString() == "true")
-        //    {
-        //        QuestBookImage.CssClass += "drop";
-        //        Session.Remove("drop");
-        //    }
-        //}
+        private void ApplyDropAnimation()
+        {
+            if (Session["drop"] != null && Session["drop"].ToString() == "true")
+            {
+                QuestBookImage.CssClass += "drop";
+                Session.Remove("drop");
+            }
+        }
 
         protected void QuestBookImage_Click(object sender, EventArgs e)
         {
-            Session["drop"] = "true";
+            ApplyDropAnimation();
             Response.Redirect("~/Akashic.aspx");
         }
     }

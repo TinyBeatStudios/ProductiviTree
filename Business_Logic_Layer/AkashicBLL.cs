@@ -61,8 +61,14 @@ namespace Business_Logic_Layer
             return record; // Return the task data record
         }
 
-        public bool InsertTask(string Name, string Description, int Duration, int BreakShort, int BreakLong, int Progress, int RewardID, int userID)
+        public bool InsertTask(string Name, string Description, string Dur, string BS, string BL, string RID, int userID)
         {
+            int Duration = Convert.ToInt16(Dur);
+            int BreakShort = Convert.ToInt16(BS);
+            int BreakLong = Convert.ToInt16(BL);
+            int RewardID = Convert.ToInt16(RID);
+            int Progress = 0; // Default progress for a new task
+
             if (Duration <= 0 && (BreakShort < 0 || BreakLong < 0) && RewardID < 0 )
             {
                 throw new ArgumentException("Invalid input values. Duration must be greater than 0, and other values must be non-negative.");
@@ -90,12 +96,17 @@ namespace Business_Logic_Layer
             else { throw new ArgumentException("Something wrong occurred while inserting the task."); }
         }
 
-        public bool EditTask(int TaskID, string Name, string Description, int Duration, int BreakShort, int BreakLong, int Progress, int RewardID, int userID)
+        public int EditTask(int TaskID, string Name, string Description, int Duration, int BreakShort, int BreakLong, int Progress, int RewardID, int userID)
         {
             if (Duration <= 0 && (BreakShort < 0 || BreakLong < 0) && RewardID < 0)
             {
-                throw new ArgumentException("Invalid input values. Duration must be greater than 0, and other values must be non-negative.");
+                return -1; // Invalid input values
+            }else if (Progress < 0 || Progress > 100)
+            {
+                return -2; // Invalid progress value
             }
+
+
             int RewardAmt = Duration / 25; // Calculate RewardAmt based on Duration (1 reward for every 25 minutes)
             var task = new TaskData
             {
@@ -109,8 +120,8 @@ namespace Business_Logic_Layer
                 RewardID = RewardID,
                 RewardAmt = RewardAmt
             };
-            if (1 == _akashicDAL.EditRecord(task, Progress, userID)) { return true; }
-            return false;
+            if (1 == _akashicDAL.EditRecord(task, Progress, userID)) { return 0; }
+            return 1;
         }
 
         public bool AutoUpdateTask(int TaskID, int Progress, int userID)
