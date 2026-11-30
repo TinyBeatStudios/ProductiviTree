@@ -1,4 +1,4 @@
-#site-navbar {
+#SiteNavbar {
     position: relative;
     isolation: isolate;
     margin-top: 3rem;
@@ -9,7 +9,7 @@
     box-shadow: 0 0.4rem 0 #171111;
 }
 
-#site-navbar::before {
+#SiteNavbar::before {
     position: absolute;
     z-index: 0;
     top: -2.9rem;
@@ -24,7 +24,7 @@
     content: "";
 }
 
-#site-navbar::after {
+#SiteNavbar::after {
     position: absolute;
     z-index: 0;
     top: -1.15rem;
@@ -38,20 +38,20 @@
     content: "";
 }
 
-#site-navbar > .container {
+#SiteNavbar > .container {
     position: relative;
     z-index: 1;
 }
 
-#site-navbar .nav-link,
-#site-navbar .navbar-brand {
+#SiteNavbar .nav-link,
+#SiteNavbar .navbar-brand {
     color: #fff8e9;
 }
 
-#site-navbar .navbar-toggler {
+#SiteNavbar .navbar-toggler {
     border-color: #fff8e9;
 }
 
-#site-navbar .navbar-toggler-icon {
+#SiteNavbar .navbar-toggler-icon {
     filter: invert(1);
 }

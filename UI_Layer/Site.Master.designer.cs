@@ -33,6 +33,15 @@ namespace UI_Layer
         protected global::System.Web.UI.HtmlControls.HtmlLink HatLink;
 
         /// <summary>
+        /// SiteNavbar control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl SiteNavbar;
+
+        /// <summary>
         /// QuestBookImage control.
         /// </summary>
         /// <remarks>
@@ -40,6 +49,15 @@ namespace UI_Layer
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Image QuestBookImage;
+
+        /// <summary>
+        /// LogoutButton control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton LogoutButton;
 
         /// <summary>
         /// PlayerStatsPanel control.

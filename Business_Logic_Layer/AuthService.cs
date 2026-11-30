@@ -43,5 +43,20 @@ namespace Business_Logic_Layer
                 Username = user.Username
             };
         }
+
+        public AuthenticatedUser GetAuthenticatedUser(string username)
+        {
+            Data_Access_Layer.AuthUser user = _authDAL.GetUser(username);
+            if (user == null)
+            {
+                return null;
+            }
+
+            return new AuthenticatedUser
+            {
+                UserId = user.UserId,
+                Username = user.Username
+            };
+        }
     }
 }
