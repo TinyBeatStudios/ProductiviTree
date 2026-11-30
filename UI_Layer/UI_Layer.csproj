@@ -99,7 +99,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Images\AkashicIcon.png" />
+    <Content Include="Images\akashicicon.png" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
     <Content Include="Content\bootstrap-grid.rtl.css" />
@@ -129,7 +129,9 @@
     <Content Include="Images\Pomodoro\tree2.png" />
     <Content Include="Images\Questbook.png" />
     <Content Include="Images\TreeLogo.png" />
+    <Content Include="Images\questbook.png" />
     <Content Include="Login.aspx" />
+    <Content Include="Images\paperpatch.png" />
     <Content Include="Pomodoro.aspx" />
     <Content Include="pomodoro.js" />
     <Content Include="Register.aspx" />

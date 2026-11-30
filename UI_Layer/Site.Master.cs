@@ -12,7 +12,7 @@ namespace UI_Layer
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            
         }
 
         protected void Page_PreRender(object sender, EventArgs e)
@@ -56,6 +56,27 @@ namespace UI_Layer
             PlayerCurrencyLabel.Text = progress.Currency.ToString();
             PlayerExpLabel.Text = $"{progress.CurrentExp} / {progress.CoinsToNextLevel}";
 
+        }
+
+        //protected override void OnPreRender(EventArgs e)
+        //{
+        //    base.OnPreRender(e);
+        //    ApplyDropAnimation();
+        //}
+
+        //private void ApplyDropAnimation()
+        //{
+        //     if (Session["drop"] != null && Session["drop"].ToString() == "true")
+        //    {
+        //        QuestBookImage.CssClass += "drop";
+        //        Session.Remove("drop");
+        //    }
+        //}
+
+        protected void QuestBookImage_Click(object sender, EventArgs e)
+        {
+            Session["drop"] = "true";
+            Response.Redirect("~/Akashic.aspx");
         }
     }
 }

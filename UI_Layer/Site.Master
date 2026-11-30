@@ -17,6 +17,31 @@
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
     <style>
+        #hood { height: 20vw; border-radius: 35%; background:saddlebrown; border-color:AccentColor; top:-10vw; align-items: flex-end; justify-content: center; }
+        @keyframes drop {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            25%{
+                opacity: 0.8;
+                transform: translateX(100px)
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(600px);
+            }
+        }
+        #QuestBookImage {
+            width: 5vw;
+            height: 5vw;
+            animation: drop 1.5s ease-out;
+        }
+        .navbar-brand{
+            position: absolute;
+            left: 40vw;
+        }
+        
         #hood { border-radius: 50%; color: var(--text-primary); border-color: var(--border); }
     </style>
 
@@ -42,7 +67,8 @@
             </Scripts>
         </asp:ScriptManager>
 
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+<%-- div class container has "id=hood" navvar had classes navbar-dark bg-dark, ul class navbar-nav has flex-grow=1--%>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm" ID="hood">
             <div class="container" id="hood">
                 <img src="Images/TreeLogo.png" alt="ProductiviTree" width="200" height="37" />
                 <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
@@ -50,10 +76,10 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                    <ul class="navbar-nav">
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/Pomodoro">Home</a></li>
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/ShopPage">Shop</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Akashic">Task List</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Akashic"><asp:Image ID="QuestBookImage" runat="server" ImageUrl="~/Images/akashicicon.png"></a></li>
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/Login">Login</a></li>
                     </ul>
                 </div>
@@ -78,5 +104,6 @@
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
     </asp:PlaceHolder>
+    <hr />
 </body>
 </html>
