@@ -31,14 +31,22 @@ namespace Business_Logic_Layer
     public class ShopService
     {
         private const string DefaultTheme = "default.css";
+        private const string DefaultHat = "default-hat.css";
         private readonly ShopDAL _shopDAL = new ShopDAL();
 
         public List<ShopItemView> GetShopItems(int userId)
         {
+            var items = _shopDAL.GetAllShopItems();
             var owned = _shopDAL.GetOwnedItemIds(userId);
-            int? equipped = _shopDAL.GetEquippedItemId(userId);
+            var equippedByType = items
+                .Select(i => i.ItemType)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(
+                    itemType => itemType,
+                    itemType => _shopDAL.GetEquippedItemId(userId, itemType),
+                    StringComparer.OrdinalIgnoreCase);
 
-            return _shopDAL.GetAllShopItems().Select(i => new ShopItemView
+            return items.Select(i => new ShopItemView
             {
                 ItemId = i.ItemId,
                 Name = i.Name,
@@ -47,7 +55,10 @@ namespace Business_Logic_Layer
                 CssFile = i.CssFile,
                 ItemType = i.ItemType,
                 Owned = i.Price == 0 || owned.Contains(i.ItemId),
-                Equipped = equipped == i.ItemId
+                Equipped = equippedByType[i.ItemType] == i.ItemId ||
+                    (string.Equals(i.ItemType, "Hats", StringComparison.OrdinalIgnoreCase) &&
+                     !equippedByType[i.ItemType].HasValue &&
+                     string.Equals(i.CssFile, DefaultHat, StringComparison.OrdinalIgnoreCase))
             }).ToList();
         }
 
@@ -79,12 +90,18 @@ namespace Business_Logic_Layer
 
         public bool Equip(int userId, int itemId)
         {
-            return _shopDAL.Equip(userId, itemId);
+            var item = _shopDAL.GetAllShopItems().FirstOrDefault(i => i.ItemId == itemId);
+            return item != null && _shopDAL.Equip(userId, itemId, item.ItemType);
         }
 
         public string GetThemeCssFile(int userId)
         {
-            return _shopDAL.GetEquippedCssFile(userId) ?? DefaultTheme; 
+            return _shopDAL.GetEquippedCssFile(userId, "Themes") ?? DefaultTheme;
+        }
+
+        public string GetHatCssFile(int userId)
+        {
+            return _shopDAL.GetEquippedCssFile(userId, "Hats") ?? DefaultHat;
         }
     }
 }

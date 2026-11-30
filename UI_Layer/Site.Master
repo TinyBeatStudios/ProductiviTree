@@ -14,10 +14,10 @@
 
     <webopt:bundlereference runat="server" path="~/Content/css" />
     <link id="ThemeLink" runat="server" rel="stylesheet" type="text/css" />
+    <link id="HatLink" runat="server" rel="stylesheet" type="text/css" />
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
     <style>
-        #hood { border-radius: 50%; color: var(--text-primary); border-color: var(--border); }
-        
+
         @keyframes drop {
             0% {
                 opacity: 1;
@@ -60,9 +60,8 @@
             </Scripts>
         </asp:ScriptManager>
 
-<%-- remove div class container "id=hood" and give to nav element, remove navbar  classes navbar-dark bg-dark, remove ul class flex-grow=1--%>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm classes navbar-dark bg-dark">
-            <div class="container" id="hood">
+<nav id="site-navbar" class="navbar navbar-expand-sm navbar-toggleable-sm">
+    <div class="container" id="hood">
                 <img src="Images/TreeLogo.png" alt="ProductiviTree" width="200" height="37" />
                 <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">

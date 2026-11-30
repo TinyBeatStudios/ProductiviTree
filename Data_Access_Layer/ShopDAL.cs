@@ -89,11 +89,12 @@ namespace Data_Access_Layer
             }
         }
 
-        public int? GetEquippedItemId(int userId)
+        public int? GetEquippedItemId(int userId, string itemType)
         {
+            string equippedColumn = GetEquippedColumn(itemType);
             using (var conn = new SqlConnection(ConnStr))
             using (var cmd = new SqlCommand(
-                "SELECT EquippedThemeId FROM USERS WHERE UserId = @UserId", conn))
+                "SELECT " + equippedColumn + " FROM USERS WHERE UserId = @UserId", conn))
             {
                 cmd.Parameters.AddWithValue("@UserId", userId);
                 conn.Open();
@@ -109,18 +110,35 @@ namespace Data_Access_Layer
             }
         }
 
-        public string GetEquippedCssFile(int userId)
+        public string GetEquippedCssFile(int userId, string itemType)
         {
+            string equippedColumn = GetEquippedColumn(itemType);
             using (var conn = new SqlConnection(ConnStr))
             using (var cmd = new SqlCommand(
                 @"SELECT s.CssFile FROM USERS u
-                  JOIN SHOP_ITEMS s ON s.ItemId = u.EquippedThemeId
-                  WHERE u.UserId = @UserId", conn))
+                  JOIN SHOP_ITEMS s ON s.ItemId = u." + equippedColumn + @"
+                  WHERE u.UserId = @UserId AND s.ItemType = @ItemType", conn))
             {
                 cmd.Parameters.AddWithValue("@UserId", userId);
+                cmd.Parameters.AddWithValue("@ItemType", itemType);
                 conn.Open();
                 return cmd.ExecuteScalar() as string;
             }
+        }
+
+        private static string GetEquippedColumn(string itemType)
+        {
+            if (string.Equals(itemType, "Themes", StringComparison.OrdinalIgnoreCase))
+            {
+                return "EquippedThemeId";
+            }
+
+            if (string.Equals(itemType, "Hats", StringComparison.OrdinalIgnoreCase))
+            {
+                return "EquippedHatId";
+            }
+
+            throw new ArgumentException("Unsupported shop item type.", nameof(itemType));
         }
 
         public bool TryPurchase(int userId, int ItemId)
@@ -162,17 +180,25 @@ namespace Data_Access_Layer
             }
         }
 
-        public bool Equip(int userId, int itemId)
+        public bool Equip(int userId, int itemId, string itemType)
         {
-            using (var conn = new SqlConnection(ConnStr))
-            using (var cmd = new SqlCommand(
-                @"UPDATE USERS SET EquippedThemeId = @ItemId
+            string equippedColumn = GetEquippedColumn(itemType);
+            string sql =
+                @"UPDATE USERS SET " + equippedColumn + @" = @ItemId
                   WHERE UserId = @UserId
-                    AND (EXISTS (SELECT 1 FROM USER_ITEMS WHERE UserId = @UserId AND ItemId = @ItemId)
-                        OR (SELECT Price FROM SHOP_ITEMS WHERE ItemId = @ItemId) = 0)", conn))
+                    AND EXISTS (
+                        SELECT 1 FROM SHOP_ITEMS s
+                        WHERE s.ItemId = @ItemId AND s.ItemType = @ItemType
+                          AND (s.Price = 0 OR EXISTS (
+                              SELECT 1 FROM USER_ITEMS ui
+                              WHERE ui.UserId = @UserId AND ui.ItemId = @ItemId)))";
+
+            using (var conn = new SqlConnection(ConnStr))
+            using (var cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@UserId", userId);
                 cmd.Parameters.AddWithValue("@ItemId", itemId);
+                cmd.Parameters.AddWithValue("@ItemType", itemType);
                 conn.Open();
                 return cmd.ExecuteNonQuery() > 0;
             }

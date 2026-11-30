@@ -23,7 +23,9 @@ namespace UI_Layer
             }
 
             int? userId = (Session["UserId"] as int?);
-            ThemeLink.Href = ResolveUrl("~/Themes/" + new ShopService().GetThemeCssFile(userId.Value));
+            var shopService = new ShopService();
+            ThemeLink.Href = ResolveUrl("~/Themes/" + shopService.GetThemeCssFile(userId.Value));
+            HatLink.Href = ResolveUrl("~/Hats/" + shopService.GetHatCssFile(userId.Value));
 
             string currentPage = Page.AppRelativeVirtualPath;
 
