@@ -20,8 +20,8 @@
             --muted: var(--text-muted);
 
             max-width: 1100px;
-            margin: 30px auto;
-            padding: 35px;
+            margin: 4px auto 30px;
+            padding: 8px 35px 35px;
             border-radius: 24px;
             background: transparent;
             color: var(--forest);

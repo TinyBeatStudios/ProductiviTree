@@ -15,9 +15,9 @@
     <webopt:bundlereference runat="server" path="~/Content/css" />
     <link id="ThemeLink" runat="server" rel="stylesheet" type="text/css" />
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
-
     <style>
-        #hood { height: 20vw; border-radius: 35%; background:saddlebrown; border-color:AccentColor; top:-10vw; align-items: flex-end; justify-content: center; }
+        #hood { border-radius: 50%; color: var(--text-primary); border-color: var(--border); }
+        
         @keyframes drop {
             0% {
                 opacity: 1;
@@ -33,18 +33,11 @@
             }
         }
         #QuestBookImage {
-            width: 5vw;
-            height: 5vw;
+            width: 3vw;
+            height: 3vw;
             animation: drop 1.5s ease-out;
         }
-        .navbar-brand{
-            position: absolute;
-            left: 40vw;
-        }
-        
-        #hood { border-radius: 50%; color: var(--text-primary); border-color: var(--border); }
     </style>
-
 </head>
 <body>
     <form runat="server">
@@ -67,8 +60,8 @@
             </Scripts>
         </asp:ScriptManager>
 
-<%-- div class container has "id=hood" navvar had classes navbar-dark bg-dark, ul class navbar-nav has flex-grow=1--%>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm" ID="hood">
+<%-- remove div class container "id=hood" and give to nav element, remove navbar  classes navbar-dark bg-dark, remove ul class flex-grow=1--%>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm classes navbar-dark bg-dark">
             <div class="container" id="hood">
                 <img src="Images/TreeLogo.png" alt="ProductiviTree" width="200" height="37" />
                 <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
@@ -76,10 +69,10 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav">
+                    <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/Pomodoro">Home</a></li>
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/ShopPage">Shop</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Akashic"><asp:Image ID="QuestBookImage" runat="server" ImageUrl="~/Images/akashicicon.png"></a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Akashic"><asp:Image ID="QuestBookImage" runat="server" ImageUrl="~/Images/akashicicon.png"/></a></li>
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/Login">Login</a></li>
                     </ul>
                 </div>
@@ -98,12 +91,17 @@
         <div class="container body-content">
             <asp:ContentPlaceHolder ID="MainContent" runat="server">
             </asp:ContentPlaceHolder>
-            <hr />
         </div>
     </form>
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
     </asp:PlaceHolder>
-    <hr />
 </body>
 </html>
+<%-- 
+    <style>
+        
+    #hood { height: 20vw; border-radius: 35%; background:saddlebrown; border-color:AccentColor; top:-10vw; align-items: flex-end; justify-content: center; }
+
+    </style>
+    --%>

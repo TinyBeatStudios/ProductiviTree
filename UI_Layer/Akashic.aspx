@@ -47,15 +47,28 @@
             position: absolute;
             bottom: 7vw;
         }
-        .buttons {
-            border: none;
-            background-color:transparent;
-            cursor: pointer;
-            
-            /*Font and text color*/
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        
+        .task-page,
+        .task-page * {
             color: saddlebrown;
         }
+
+        .buttons {
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        main.task-page input.buttons,
+        main.task-page input.buttons:hover,
+        main.task-page input.buttons:focus,
+        main.task-page input.buttons:active {
+            color: saddlebrown;
+            background-color: transparent;
+            border-color: transparent;
+        }
+
         .editBox {
             width: 15vw;
             max-width: 200px;
@@ -63,7 +76,7 @@
         }
     </style>
 
-    <main>
+    <main class="task-page">
         <asp:Image ID="QuestBookImage" runat="server" ImageUrl="~/Images/questbook.png" CssClass="book"></asp:Image>
 
         <!-- Contents for the quest book will go below. This includes having a set "book" background, quest information formatted properly, and maybe interactive elements like flipping pages for each quest. the left side of the book will have the quest log/list, and the right side will have the selected quest on display. -->
