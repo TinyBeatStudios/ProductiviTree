@@ -59,11 +59,21 @@
                 </div>
             </div>
         </nav>
-            <div class="container body-content">
-                <asp:ContentPlaceHolder ID="MainContent" runat="server">
-                </asp:ContentPlaceHolder>
-                <hr />
+
+        <asp:Panel ID="PlayerStatsPanel" runat="server" CssClass="player-stats-panel" Visible="false">
+            <strong><asp:Label ID="PlayerUsernameLabel" runat="server" /></strong>
+            <div>Coins: <asp:Label ID="PlayerCurrencyLabel" runat="server" /></div>
+            <div class="player-stats-progress">
+                <span>Level <asp:Label ID="PlayerLevelLabel" runat="server" /></span>
+                <span>EXP <asp:Label ID="PlayerExpLabel" runat="server" /></span>
             </div>
+        </asp:Panel>
+
+        <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <hr />
+        </div>
     </form>
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>

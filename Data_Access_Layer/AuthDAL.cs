@@ -12,8 +12,7 @@ namespace Data_Access_Layer
 
     public class AuthDAL
     {
-        private readonly string connectionString =
-            ConfigurationManager.ConnectionStrings["TestDatabase"].ConnectionString;
+        private readonly string connectionString = ConfigurationManager.ConnectionStrings["TestDatabase"].ConnectionString;
 
         public bool UserExists(string username, string email)
         {

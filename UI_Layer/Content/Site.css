@@ -20,6 +20,32 @@ textarea {
     }
 }
 
+.player-stats-panel {
+    position: fixed;
+    top: 5rem;
+    right: 1rem;
+    z-index: 1030;
+    width: 18rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    line-height: 1.35;
+}
+
+.player-stats-progress {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+@media (max-width: 480px) {
+    .player-stats-panel {
+        right: 0.5rem;
+        width: min(18rem, calc(100vw - 1rem));
+    }
+}
+
 .shop-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 160px));
@@ -39,7 +65,6 @@ textarea {
     flex-direction: column;
     min-height: 180px;
     border: 1px solid var(--border);
-    border-radius: 8px;
     padding: 12px;
     margin: 0;
 }
@@ -112,7 +137,6 @@ textarea {
     margin: 0;
     padding: 0.85rem 1.1rem;
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
     background: var(--surface-base);
     color: var(--text-primary);
     box-shadow: 0 0.5rem 1.5rem var(--panel-shadow);

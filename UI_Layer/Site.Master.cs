@@ -17,8 +17,45 @@ namespace UI_Layer
 
         protected void Page_PreRender(object sender, EventArgs e)
         {
-            int userId = (Session["UserId"] as int?) ?? 1;
-            ThemeLink.Href = ResolveUrl("~/Themes/" + new ShopService().GetThemeCssFile(userId));
+            if (Session["UserId"] == null)
+            {
+                Session["UserId"] = 1; // Default user ID for testing
+            }
+
+            int? userId = (Session["UserId"] as int?);
+            ThemeLink.Href = ResolveUrl("~/Themes/" + new ShopService().GetThemeCssFile(userId.Value));
+
+            string currentPage = Page.AppRelativeVirtualPath;
+
+            bool isLoginOrRegisterPage =
+                string.Equals(currentPage, "~/Login.aspx", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(currentPage, "~/Register.aspx", StringComparison.OrdinalIgnoreCase);
+
+            PlayerStatsPanel.Visible = !isLoginOrRegisterPage && Session["UserId"] != null;
+
+            if (!PlayerStatsPanel.Visible)
+            {
+                return;
+            }
+
+            if (!userId.HasValue)
+            {
+                return;
+            }
+
+            PlayerProgressView progress = new PlayerService().GetProgress(userId.Value);
+
+            if (progress == null)
+            {
+                PlayerStatsPanel.Visible = false;
+                return;
+            }
+
+            PlayerUsernameLabel.Text = Server.HtmlEncode(progress.Username);
+            PlayerLevelLabel.Text = progress.Level.ToString();
+            PlayerCurrencyLabel.Text = progress.Currency.ToString();
+            PlayerExpLabel.Text = $"{progress.CurrentExp} / {progress.CoinsToNextLevel}";
+
         }
     }
 }

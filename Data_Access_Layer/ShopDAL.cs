@@ -20,13 +20,7 @@ namespace Data_Access_Layer
 
     public class ShopDAL
     {
-        private static string ConnStr
-        {
-            get
-            {
-                return ConfigurationManager.ConnectionStrings["TestDatabase"].ConnectionString;
-            }
-        }
+        private readonly string ConnStr = ConfigurationManager.ConnectionStrings["TestDatabase"].ConnectionString;
 
         public List<ShopItemData> GetAllShopItems()
         {

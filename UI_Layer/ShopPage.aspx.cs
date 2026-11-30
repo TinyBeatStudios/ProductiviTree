@@ -16,10 +16,6 @@ namespace UI_Layer
         {
             get
             {
-                if (Session["UserId"] == null)
-                {
-                    Session["UserId"] = 1; // Default user ID for testing
-                }
                 return (int)Session["UserId"];
             }
         }
@@ -81,7 +77,6 @@ namespace UI_Layer
 
         private void BindShop()
         {
-            BalanceLabel.Text = _shopService.GetCurrency(CurrentUserId).ToString();
             var groups = _shopService.GetShopItems(CurrentUserId)
                 .GroupBy(i => i.ItemType);
             

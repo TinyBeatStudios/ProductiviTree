@@ -2,7 +2,6 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h2>Welcome to the Shop!</h2>
-    <p> Your Balance: <asp:Label ID="BalanceLabel" runat="server" /> coins</p>
     <asp:Label ID="MessageLabel" runat="server" CssClass="form-message" />
 
     

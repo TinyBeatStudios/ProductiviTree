@@ -43,6 +43,7 @@
   <ItemGroup>
     <Compile Include="AkashicBLL.cs" />
     <Compile Include="AuthService.cs" />
+    <Compile Include="PlayerService.cs" />
     <Compile Include="Security\PasswordHasher.cs" />
     <Compile Include="ShopService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
