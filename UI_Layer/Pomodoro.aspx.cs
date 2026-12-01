@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Web.UI;
+using Business_Logic_Layer;
 
 namespace UI_Layer
 {
     public partial class Pomodoro : Page
     {
+        private readonly PlayerService _playerService = new PlayerService();
+
         private int FocusMinutes
         {
             get { return (int)(Session["PomoFocus"] ?? 25); }
@@ -41,6 +44,12 @@ namespace UI_Layer
             set { Session["PomoSessions"] = value; }
         }
 
+        private int CycleSessions
+        {
+            get { return (int)(Session["PomoCycleSessions"] ?? 0); }
+            set { Session["PomoCycleSessions"] = value; }
+        }
+
         private int TotalStudyMinutes
         {
             get { return (int)(Session["PomoStudyTime"] ?? 0); }
@@ -73,6 +82,23 @@ namespace UI_Layer
         {
             if (!IsPostBack)
             {
+                int userId;
+                if (!int.TryParse(Convert.ToString(Session["UserId"]), out userId))
+                {
+                    Response.Redirect("~/Login.aspx");
+                    return;
+                }
+
+                PlayerPomodoroStats stats = _playerService.GetPomodoroStats(userId);
+                if (stats == null)
+                {
+                    throw new InvalidOperationException(
+                        "Could not load Pomodoro statistics for this user.");
+                }
+
+                TotalStudyMinutes = stats.StudyMinutes;
+                CompletedSessions = stats.FocusSessions;
+
                 txtFocus.Text = FocusMinutes.ToString();
                 txtShortBreak.Text = ShortBreakMinutes.ToString();
                 txtLongBreak.Text = LongBreakMinutes.ToString();
@@ -202,11 +228,21 @@ namespace UI_Layer
         {
             if (CurrentMode == "Focus")
             {
+                int userId;
+                if (!int.TryParse(Convert.ToString(Session["UserId"]), out userId))
+                {
+                    throw new InvalidOperationException(
+                        "A signed-in user is required to save Pomodoro statistics.");
+                }
+
+                _playerService.RecordFocusSession(userId, TotalSeconds / 60);
+
                 CompletedSessions++;
+                CycleSessions++;
 
                 TotalStudyMinutes += TotalSeconds / 60;
 
-                if (CompletedSessions % 4 == 0)
+                if (CycleSessions >= 4)
                 {
                     CurrentMode = "Long Break";
                     TotalSeconds = LongBreakMinutes * 60;
@@ -225,6 +261,11 @@ namespace UI_Layer
             }
             else
             {
+                if (CurrentMode == "Long Break")
+                {
+                    CycleSessions = 0;
+                }
+
                 CurrentMode = "Focus";
                 TotalSeconds = FocusMinutes * 60;
 
@@ -244,7 +285,7 @@ namespace UI_Layer
         {
             int growthStage = Math.Max(
                 0,
-                Math.Min(CompletedSessions, 4)
+                Math.Min(CycleSessions, 4)
             );
 
             string[] treeImages =
@@ -316,11 +357,7 @@ namespace UI_Layer
 
             lblStudyTime.Text = TotalStudyMinutes.ToString();
 
-            int cycle = CurrentMode == "Focus"
-                ? CompletedSessions % 4 + 1
-                : (CompletedSessions - 1) % 4 + 1;
-
-            lblCycle.Text = cycle + " / 4";
+            lblCycle.Text = CycleSessions + " / 4";
 
             int progress = TotalSeconds > 0
                 ? (int)((TotalSeconds - RemainingSeconds)

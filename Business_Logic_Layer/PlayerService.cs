@@ -19,6 +19,12 @@ namespace Business_Logic_Layer
         public long CoinsToNextLevel { get; set; }
     }
 
+    public class PlayerPomodoroStats
+    {
+        public int StudyMinutes { get; set; }
+        public int FocusSessions { get; set; }
+    }
+
     public class PlayerService
     {
         private readonly PlayerDAL _playerDAL = new PlayerDAL();
@@ -52,6 +58,40 @@ namespace Business_Logic_Layer
                 CoinsToNextLevel = expToNextLevel
             }; 
 
+        }
+
+        public PlayerPomodoroStats GetPomodoroStats(int userId)
+        {
+            PlayerStats stats = _playerDAL.GetPlayerStats(userId);
+
+            if (stats == null)
+            {
+                return null;
+            }
+
+            return new PlayerPomodoroStats
+            {
+                StudyMinutes = stats.TotalStudyMinutes,
+                FocusSessions = stats.CompletedFocusSessions
+            };
+        }
+
+        public void RecordFocusSession(int userId, int minutes)
+        {
+            if (minutes <= 0)
+            {
+                throw new ArgumentOutOfRangeException(
+                    "minutes",
+                    "Completed focus-session minutes must be greater than zero.");
+            }
+
+            int rowsUpdated = _playerDAL.UpdateFocusSessions(userId, minutes);
+
+            if (rowsUpdated != 1)
+            {
+                throw new InvalidOperationException(
+                    "Could not save Pomodoro statistics for this user.");
+            }
         }
     }
 }

@@ -34,7 +34,8 @@ namespace UI_Layer
             int userId = authService.CreateUser(username.Text, email.Text, passwordHash);
             Session["UserId"] = userId;
             Session["Username"] = username.Text;
-
+            Session["PomoCycleSessions"] = 0;
+            System.Web.Security.FormsAuthentication.SetAuthCookie(username.Text, false);
             Response.Redirect("~/Pomodoro.aspx");
         }
 

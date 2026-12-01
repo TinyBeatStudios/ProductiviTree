@@ -22,7 +22,7 @@ textarea {
 
 .player-stats-panel {
     position: fixed;
-    top: 5rem;
+    top: 10rem;
     right: 1rem;
     z-index: 1030;
     width: 18rem;

@@ -1,0 +1,57 @@
+#SiteNavbar {
+    position: relative;
+    isolation: isolate;
+    margin-top: 3rem;
+    border-bottom: 0.9rem solid #241b1b;
+    border-radius: 2rem;
+    margin-inline: 2rem;
+    background-color: #332727 !important;
+    box-shadow: 0 0.4rem 0 #171111;
+}
+
+#SiteNavbar::before {
+    position: absolute;
+    z-index: 0;
+    top: -2.9rem;
+    left: 50%;
+    width: min(8.5rem, 45vw);
+    height: 3.25rem;
+    transform: translateX(-50%);
+    border: 2px solid #241b1b;
+    border-bottom: 0;
+    border-radius: 0.7rem 0.7rem 0.35rem 0.35rem;
+    background-color: #4a3838;
+    content: "";
+}
+
+#SiteNavbar::after {
+    position: absolute;
+    z-index: 0;
+    top: -1.15rem;
+    left: 50%;
+    width: min(8.5rem, 45vw);
+    height: 0.7rem;
+    transform: translateX(-50%);
+    border: 1px solid #241b1b;
+    border-radius: 1rem;
+    background-color: var(--accent, #8b3038);
+    content: "";
+}
+
+#SiteNavbar > .container {
+    position: relative;
+    z-index: 1;
+}
+
+#SiteNavbar .nav-link,
+#SiteNavbar .navbar-brand {
+    color: #fff8e9;
+}
+
+#SiteNavbar .navbar-toggler {
+    border-color: #fff8e9;
+}
+
+#SiteNavbar .navbar-toggler-icon {
+    filter: invert(1);
+}
