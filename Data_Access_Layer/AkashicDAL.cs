@@ -138,5 +138,36 @@ namespace Data_Access_Layer
                 return (int)cmd.ExecuteNonQuery();
             }
         }
+
+        public int DeleteRecord(int taskID, int userID)
+        {
+            using (var conn = new SqlConnection(ConnStr))
+
+            using (var cmd = new SqlCommand(@"SELECT * FROM USER_TASKS WHERE UserId = @UserID AND TaskID = @TaskID", conn))
+            {
+                cmd.Parameters.AddWithValue("@TaskID", taskID);
+                cmd.Parameters.AddWithValue("@UserID", userID);
+                conn.Open();
+                using (var reader = cmd.ExecuteReader())
+                {
+                    if (!reader.HasRows) { return -1; }// No record found to delete
+                    
+                    int rowCount = 0;
+                    while (reader.Read()) { rowCount++; }
+                    if (rowCount > 1) { return -2; } // More than one record found, something went wrong
+                }
+            }
+            
+            // If we reach here, it means the task exists and is completed, so we can proceed to delete it
+            
+            using (var conn = new SqlConnection(ConnStr))
+            using (var cmd = new SqlCommand(@"DELETE FROM USER_TASKS WHERE UserId = @UserID AND TaskID = @TaskID", conn))
+            {
+                cmd.Parameters.AddWithValue("@TaskID", taskID);
+                cmd.Parameters.AddWithValue("@UserID", userID);
+                conn.Open();
+                return (int)cmd.ExecuteNonQuery();
+            }
+        }
     }
 }

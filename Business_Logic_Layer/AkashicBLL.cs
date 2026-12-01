@@ -98,13 +98,7 @@ namespace Business_Logic_Layer
 
         public int EditTask(int TaskID, string Name, string Description, int Duration, int BreakShort, int BreakLong, int Progress, int RewardID, int userID)
         {
-            if (Duration <= 0 && (BreakShort < 0 || BreakLong < 0) && RewardID < 0)
-            {
-                return -1; // Invalid input values
-            }else if (Progress < 0 || Progress > 100)
-            {
-                return -2; // Invalid progress value
-            }
+            if (Duration <= 0 && (BreakShort < 0 || BreakLong < 0) && RewardID < 0) { return -1; }// Invalid input values
 
 
             int RewardAmt = Duration / 25; // Calculate RewardAmt based on Duration (1 reward for every 25 minutes)
@@ -121,6 +115,16 @@ namespace Business_Logic_Layer
                 RewardAmt = RewardAmt
             };
             if (1 == _akashicDAL.EditRecord(task, Progress, userID)) { return 0; }
+            return 1;
+        }
+
+        public int DeleteTask(int TaskID, int userID)
+        {
+            int check = _akashicDAL.DeleteRecord(TaskID, userID);
+
+            if (check == 1) { return 0; }
+            if (check == 0) { return -1; } // No record found to delete
+            if (check == -2) { return -2; } // More than one record found, something went wrong
             return 1;
         }
 

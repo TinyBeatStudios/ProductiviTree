@@ -16,6 +16,7 @@ namespace UI_Layer
     {
         private readonly AkashicBLL _akashicBLL = new AkashicBLL();
         public int userID = 1; // need to replace with actual user ID from session or authentication context
+        public int taskCount = 0;
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -25,20 +26,23 @@ namespace UI_Layer
             {
                 List<AkashicBLL.SimpleTask> taskNames = _akashicBLL.GetNames();
 
-                int count = 10;
+                int tempCount = 10;
 
-                if (taskNames.Count < 10) { count = taskNames.Count; }
+                if (taskNames.Count < 10) { tempCount = taskNames.Count; }
 
-                var items = Enumerable.Range(1,count).Select(i => new { Name = $"Task {i}: {taskNames[i - 1].Name}", TaskID = taskNames[i - 1].TaskID }).ToList();
+                var items = Enumerable.Range(1,tempCount).Select(i => new { Name = $"Task {i}: {taskNames[i - 1].Name}", taskID = taskNames[i - 1].TaskID }).ToList();
 
                 questList.DataSource = items;
                 questList.DataBind();
+
+                taskCount = tempCount;
             }
             
+
             userID = Convert.ToInt32(Session["UserId"]);
         }
 
-        protected void QuestList_ItemCommand(object sender, RepeaterCommandEventArgs e)
+        protected void QuestList_ItemCommand(object sender, RepeaterCommandEventArgs e) // For Task List: uses a repeater with command function
         {
             message.Text = ""; // Clear any previous messages
 
@@ -56,28 +60,14 @@ namespace UI_Layer
                 Short.Text = $@"{data.BreakShort}";
                 Long.Text = $@"{data.BreakLong}";
                 Reward.Text = $@"{data.RewardAmt}";
+                RewardAmount.Text = Convert.ToString(Convert.ToInt16(Duration.Text) / 25);
+                QuestID.Text = Convert.ToString(id); // Store the TaskID for later use
 
                 UpDetails.Update(); // Update the UpdatePanel to reflect changes
             }
         }
 
-        //protected void QuestLinkButton_Click(object sender, EventArgs e)
-        //{
-        //    // Get the task ID from the CommandArgument of the clicked LinkButton
-        //    LinkButton clickedButton = (LinkButton)sender;
-        //    int taskId = Convert.ToInt32(clickedButton.CommandArgument);
-        //    // Now you can use the taskId to fetch and display the task details on the right page
-        //    // For example, you might want to call a method in your BLL to get the task details
-        //    AkashicBLL bll = new AkashicBLL();
-        //    // Assuming you have a method like GetTaskDetails(int taskId) in your BLL
-        //    // var taskDetails = bll.GetTaskDetails(taskId);
-        //    // Then you can update the right page with the task details
-        //    // For example:
-        //    // RightPageTitleLabel.Text = taskDetails.Name;
-        //    // RightPageDescriptionLabel.Text = taskDetails.Description;
-        //}
-
-        protected void NewQuest_Click(object sender, EventArgs e)
+        protected void NewQuest_Click(object sender, EventArgs e) // For Create Quest
         {
             message.Text = ""; // Clear any previous messages
 
@@ -89,15 +79,13 @@ namespace UI_Layer
             editShort.Text = "0";
             editLong.Text = "0";
             editReward.Text = "0";
-
-
-            // Refresh the quest list to include the new task
-            Page_Load(sender, e); // Rebind the quest list to include the new task
+            QuestID.Text = Convert.ToString(taskCount + 1);
         }
 
-        protected void Switch_Click(object sender, EventArgs e)
+        protected void Switch_Click(object sender, EventArgs e) // For Edit/View Quest
         {
             message.Text = ""; // Clear any previous messages
+            message.Visible = false;
 
             if (QuestTitle.Visible)
             {
@@ -133,7 +121,16 @@ namespace UI_Layer
                 Duration.Text = editDuration.Text;
                 Short.Text = editShort.Text;
                 Long.Text = editLong.Text;
-                Reward.Text = editReward.Text;
+                Reward.Text = "Coins"; // for temp, only accepts Coins as type of currency. Will add more types later on to RewardID in the future.
+                // Reward.Text = editReward.Text;
+
+                if (string.IsNullOrEmpty(Duration.Text) || !int.TryParse(Duration.Text, out _)) // Check if Duration is empty or not a valid integer
+                {
+                    message.Text = "Please enter a valid duration";
+                    message.Visible = true;
+                }else { RewardAmount.Text = Convert.ToString(Convert.ToInt16(Duration.Text)/25); }
+                
+
 
                 // Switch to view mode
                 QuestTitle.Visible = true;
@@ -158,24 +155,20 @@ namespace UI_Layer
         {
             message.Text = ""; // Clear any previous messages
 
-            if (editTitle.Visible)
-            {
-                if (editTitle.Text == null || editTitle.Text.Trim() == "")
-                {
-                    message.Text = message.Text + "Please enter a quest name";
-                    message.Visible = true;
+            if (!editTitle.Visible) { Switch_Click(sender, e); } // Switch to edit mode if currently in view mode
 
-                    return; // Do not save if the title is empty
-                } else if (editReward.Text == null || editReward.Text.Trim() == "")
-                {
-                    message.Text = message.Text + "Please enter a reward amount";
-                    message.Visible = true;
-                    return; // Do not save if the reward is empty
-                }
+            if (editTitle.Text == null || editTitle.Text.Trim() == "")
+               {
+                message.Text = message.Text + "Please enter a quest name";
+                return; // Do not save if the title is empty
+            } else if (editDuration.Text == null || editDuration.Text.Trim() == "")
+            {
+                message.Text = message.Text + "Please enter a duration";
+                return; // Do not save if the duration is empty
             }
 
             int check = _akashicBLL.EditTask(
-                TaskID: Convert.ToInt32(QuestTitle.Attributes["data-taskid"] ?? "0"), // Assuming you store TaskID in a data attribute
+                TaskID: Convert.ToInt32(QuestID.Text),
                 Name: editTitle.Text,
                 Description: editDescription.Text,
                 Duration: int.Parse(editDuration.Text),
@@ -186,20 +179,33 @@ namespace UI_Layer
                 userID: userID
                 );
 
+            if (check == 1) { message.Text = "Something happened in the database"; message.Visible = true; }
+            if (check == -1) { message.Text = "Invalid input values. Duration must be greater than 0, and other values must be non-negative."; message.Visible = true; }
 
-            TaskView data = new TaskView
+            // Refresh the quest list to reflect the deletion
+            Page_Load(sender, e); // Rebind the quest list to reflect the deletion
+        }
+
+        protected void Delete_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(QuestID.Text)) { message.Text = "Please select a quest to delete."; return; }
+             
+            int check = _akashicBLL.DeleteTask(Convert.ToInt32(QuestID.Text), userID);
+            if (check == 0)
             {
-                Name = QuestTitle.Text,
-                Description = editDescription.Text,
-                Duration = int.Parse(editDuration.Text),
-                BreakShort = int.Parse(editShort.Text),
-                BreakLong = int.Parse(editLong.Text),
-                Progress = 0,
-                RewardID = 1,
-                RewardAmt = 100
-            };
-            
-            if(editTitle.Visible) { Switch_Click(sender, e); }
+                // Refresh the quest list to reflect the deletion
+                Page_Load(sender, e); // Rebind the quest list to reflect the deletion
+            }
+            else if (check == -1)
+            {
+                message.Text = "Failed to delete the quest. Please try again.";
+                message.Visible = true;
+            }
+            else if (check == -2)
+            {
+                message.Text = "Multiple records found for the selected quest. Please contact support.";
+                message.Visible = true;
+            }
         }
     }
 }

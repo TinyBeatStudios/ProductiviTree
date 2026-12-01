@@ -6,17 +6,17 @@
 
     <style>
         .book {
-            position: absolute;
+            position: fixed;
             width: 80vw;
             max-width: 6000px;
-            top: 10vw;
+            top: 3vw;
             left: 10vw;
             display: flex;
             padding: 5vw;
         }
         .leftpage {
             position: relative;
-            width: 28vw;
+            width: 27vw;
             height: 35vw;
             margin-left: 8.5vw;
             margin-top: 5vw;
@@ -24,8 +24,11 @@
         }
         .rightpage {
             position: relative;
+            margin-left: 2vw;
             margin-top: 5vw;
-            margin-right: 10vw;
+            width: 25vw;
+            height: 35vw;
+            overflow-wrap: break-word;
         }
         #questList {
             list-style-type: none;
@@ -36,12 +39,6 @@
         }
         #questDetail{
             text-align: center;
-        }
-
-        .backbutton {
-            max-width: 100px;
-            max-height: 100px;
-            height: auto;
         }
         .buttondiv{
             position: absolute;
@@ -54,6 +51,11 @@
         }
 
         .buttons {
+            background-image: url('../Images/paperpatch.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+
             border: none;
             background-color: transparent;
             cursor: pointer;
@@ -71,9 +73,17 @@
 
         .editBox {
             width: 15vw;
-            max-width: 200px;
+            max-width: 10vw;
             resize: none;
-            font-size: 10px;
+            font-size: 15px;
+        }
+        .message{
+            background-image: url('../Images/paperpatch.png');
+            background-repeat: no-repeat;
+            background-position: center;
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            bottom: 7vw;
         }
     </style>
 
@@ -101,16 +111,13 @@
                     </ContentTemplate>
                 </asp:UpdatePanel>
 
-
                 <div class="buttondiv">
-                    <asp:Image runat="server" ImageUrl="~/Images/paperpatch.png" CssClass="backbutton"/>
-                    <asp:Image runat="server" ImageUrl="~/Images/paperpatch.png" CssClass="backbutton"/>
-                    <asp:Image runat="server" ImageUrl="~/Images/paperpatch.png" CssClass="backbutton"/>
-                </div>
-                <div class="buttondiv">
-                    <asp:Button ID="newQuest" runat="server" Text="Create Quest" OnClick="NewQuest_Click" CssClass="buttons"/>
-                    <asp:Button ID="view" runat="server" Text="Edit Quest" OnClick="Switch_Click" CssClass="buttons"/>
-                    <asp:Button ID="update" runat="server" Text="Save Quest" OnClick="Save_Click" CssClass="buttons"/>
+                    <div>
+                        <asp:Button ID="newQuest" runat="server" Text="Create Quest" OnClick="NewQuest_Click" CssClass="buttons"/>
+                        <asp:Button ID="view" runat="server" Text="Edit Quest" OnClick="Switch_Click" CssClass="buttons"/>
+                        <asp:Button ID="update" runat="server" Text="Save Quest" OnClick="Save_Click" CssClass="buttons"/>
+                        <asp:Button ID="delete" runat="server" Text="Delete Quest" OnClick="Delete_Click" CssClass="buttons"/>
+                    </div>
                 </div>
             </div>
 
@@ -125,23 +132,23 @@
 
                             <p>Quest Description: 
                                 <asp:Label ID="Description" runat="server" Text=""></asp:Label>
-                                <asp:TextBox ID="editDescription" runat="server" Text="" Visible="false" CssClass="editBox" placeholder="Enter quest description"></asp:TextBox>
+                                <asp:TextBox ID="editDescription" runat="server" Text="" Visible="false" CssClass="editBox" Textmode="MultiLine" placeholder="Enter quest description"></asp:TextBox>
                             </p>
                             
-                            <h3>Duration: 
+                            <h3>Duration (mins): 
                                 <asp:Label ID="Duration" runat="server" Text="" ></asp:Label>
-                                <asp:TextBox ID="editDuration" runat="server" Text="" Visible="false" CssClass="editBox" placeholder="Enter duration (minutes)"></asp:TextBox>
+                                <asp:TextBox ID="editDuration" runat="server" Text="" Visible="false" CssClass="editBox" Textmode="Number" placeholder="Enter duration (minutes)"></asp:TextBox>
                             </h3>
 
-                            <h4>Short Breaks: 
+                            <h4>Short Breaks (mins): 
                                 <asp:Label ID="Short" runat="server" Text="" ></asp:Label>
-                                <asp:TextBox ID="editShort" runat="server" Text="" Visible="false" CssClass="editBox" placeholder="Enter short break duration (minutes)"></asp:TextBox>
+                                <asp:TextBox ID="editShort" runat="server" Text="" Visible="false" CssClass="editBox" Textmode="Number" placeholder="Enter short break duration (minutes)"></asp:TextBox>
                             </h4>
 
                             <h4>
-                                Long Breaks:
+                                Long Breaks (mins):
                                 <asp:Label ID="Long" runat="server" Text="" ></asp:Label>
-                                <asp:TextBox ID="editLong" runat="server" Text="" Visible="false" CssClass="editBox" placeholder="Enter long break duration (minutes)"></asp:TextBox>
+                                <asp:TextBox ID="editLong" runat="server" Text="" Visible="false" CssClass="editBox" Textmode="Number" placeholder="Enter long break duration (minutes)"></asp:TextBox>
                             </h4>
 
                             <h4>Reward: 
@@ -149,11 +156,16 @@
                                 <asp:TextBox ID="editReward" runat="server" Text="" Visible="false" CssClass="editBox" placeholder="Enter reward type"></asp:TextBox>
                             </h4>
 
+                            <h4>Reward Amount (calculated based on 25 min sessions):
+                                <asp:Label ID="RewardAmount" runat="server" Text="0"></asp:Label>
+                            </h4>
+
+                            <asp:Label ID="QuestID" runat="server" Text="" Visible="false"></asp:Label>
                         </div>
                     </ContentTemplate>
                 </asp:UpdatePanel>
                 
-                <asp:Label ID="message" runat="server" Text="Error Message" Visible="false" style="color: red;"></asp:Label>
+                <asp:Label ID="message" runat="server" Text="Error Message:" Visible= "false" style="color: red;" CssClass="message"></asp:Label>
 
             </div>
         </div>
