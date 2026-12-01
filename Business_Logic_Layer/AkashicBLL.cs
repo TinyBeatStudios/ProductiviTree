@@ -131,6 +131,9 @@ namespace Business_Logic_Layer
         public bool AutoUpdateTask(int TaskID, int Progress, int userID)
         {
             if (Progress > 100) { return false; } //something went wrong, progress should not exceed 100%
+            if(Progress < 0) { return false; } //something went wrong, progress should not be negative
+
+            if (Progress == 100) { return true; } // Task is already complete, no need to update
 
             if (1 == _akashicDAL.AutoUpdateRecord(TaskID, Progress, userID)) { return true; }
             return false;

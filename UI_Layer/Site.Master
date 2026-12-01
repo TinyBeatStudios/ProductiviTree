@@ -35,7 +35,6 @@
         #QuestBookImage {
             width: 3vw;
             height: 3vw;
-            animation: drop 1.5s ease-out;
         }
     </style>
 </head>
