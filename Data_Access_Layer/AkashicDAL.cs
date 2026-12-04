@@ -32,13 +32,14 @@ namespace Data_Access_Layer
             }
         }
 
-        public List<TaskData> GetAllTasks()
+		public List<TaskData> GetAllTasks(int userID)
 		{
-            var records = new List<TaskData>();
-            using (var conn = new SqlConnection(ConnStr))
-            using (var cmd = new SqlCommand("SELECT TaskID, Name FROM USER_TASKS", conn))
-            {
-                conn.Open();
+			var records = new List<TaskData>();
+			using (var conn = new SqlConnection(ConnStr))
+			using (var cmd = new SqlCommand("SELECT TaskID, Name FROM USER_TASKS WHERE UserId = @UserID ORDER BY TaskID", conn))
+			{
+				cmd.Parameters.AddWithValue("@UserID", userID);
+				conn.Open();
                 using (var reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
@@ -53,6 +54,18 @@ namespace Data_Access_Layer
             }
             return records;
         }
+
+        public int GetNextTaskID(int userID)
+        {
+            using (var conn = new SqlConnection(ConnStr))
+            using (var cmd = new SqlCommand("SELECT ISNULL(MAX(TaskID), 0) + 1 FROM USER_TASKS WHERE UserId = @UserID", conn))
+            {
+                cmd.Parameters.AddWithValue("@UserID", userID);
+                conn.Open();
+                return (int)cmd.ExecuteScalar();
+            }
+        }
+
         public TaskData GetSpecific(int taskID, int userID)
         {
             var task = new TaskData();

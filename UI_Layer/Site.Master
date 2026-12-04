@@ -70,21 +70,25 @@
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/Pomodoro">Home</a></li>
                         <li class="nav-item"><a class="nav-link" runat="server" href="~/ShopPage">Shop</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Akashic"><asp:Image ID="QuestBookImage" runat="server" ImageUrl="~/Images/akashicicon.png"/></a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Akashic">Tasks</a></li>
                         <li class="nav-item"><asp:LinkButton ID="LogoutButton" runat="server" CssClass="nav-link" OnClick="LogoutButton_Click">Logout</asp:LinkButton></li>
                     </ul>
                 </div>
             </div>
         </nav>
 
-        <asp:Panel ID="PlayerStatsPanel" runat="server" CssClass="player-stats-panel" Visible="false">
-            <strong><asp:Label ID="PlayerUsernameLabel" runat="server" /></strong>
-            <div>Coins: <asp:Label ID="PlayerCurrencyLabel" runat="server" /></div>
-            <div class="player-stats-progress">
-                <span>Level <asp:Label ID="PlayerLevelLabel" runat="server" /></span>
-                <span>EXP <asp:Label ID="PlayerExpLabel" runat="server" /></span>
-            </div>
-        </asp:Panel>
+        <asp:UpdatePanel ID="upPlayerStats" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
+            <ContentTemplate>
+                <asp:Panel ID="PlayerStatsPanel" runat="server" CssClass="player-stats-panel" Visible="false">
+                    <strong><asp:Label ID="PlayerUsernameLabel" runat="server" /></strong>
+                    <div>Coins: <asp:Label ID="PlayerCurrencyLabel" runat="server" /></div>
+                    <div class="player-stats-progress">
+                        <span>Level <asp:Label ID="PlayerLevelLabel" runat="server" /></span>
+                        <span>EXP <asp:Label ID="PlayerExpLabel" runat="server" /></span>
+                    </div>
+                </asp:Panel>
+            </ContentTemplate>
+        </asp:UpdatePanel>
 
         <div class="container body-content">
             <asp:ContentPlaceHolder ID="MainContent" runat="server">

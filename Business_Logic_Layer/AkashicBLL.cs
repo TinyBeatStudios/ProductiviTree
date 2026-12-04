@@ -32,10 +32,10 @@ namespace Business_Logic_Layer
             public string Name { get; set; }
         }
 
-        public List<SimpleTask> GetNames()
+        public List<SimpleTask> GetNames(int userID)
         {
             List<SimpleTask> taskNames = new List<SimpleTask>();
-            foreach (var task in _akashicDAL.GetAllTasks())
+            foreach (var task in _akashicDAL.GetAllTasks(userID))
             {
                 taskNames.Add(new SimpleTask { TaskID = task.TaskID, Name = task.Name });
             }
@@ -63,27 +63,37 @@ namespace Business_Logic_Layer
 
         public bool InsertTask(string Name, string Description, string Dur, string BS, string BL, string RID, int userID)
         {
-            int Duration = Convert.ToInt16(Dur);
-            int BreakShort = Convert.ToInt16(BS);
-            int BreakLong = Convert.ToInt16(BL);
-            int RewardID = Convert.ToInt16(RID);
-            int Progress = 0; // Default progress for a new task
-
-            if (Duration <= 0 && (BreakShort < 0 || BreakLong < 0) && RewardID < 0 )
+            if (string.IsNullOrWhiteSpace(Name))
             {
-                throw new ArgumentException("Invalid input values. Duration must be greater than 0, and other values must be non-negative.");
+                throw new ArgumentException("Quest name is required.");
             }
-            
-            int RewardAmt = Duration/25; // Calculate RewardAmt based on Duration (1 reward for every 25 minutes)
-            
-            List<SimpleTask> taskNames = GetNames();
-            int TaskID = taskNames.Count + 1; // Assign TaskID based on the count of existing tasks
+
+            if (!int.TryParse(Dur, out int Duration) || Duration <= 0)
+            {
+                throw new ArgumentException("Duration must be a positive integer.");
+            }
+            if (!int.TryParse(BS, out int BreakShort) || BreakShort < 0)
+            {
+                throw new ArgumentException("Short break duration must be a non-negative integer.");
+            }
+            if (!int.TryParse(BL, out int BreakLong) || BreakLong < 0)
+            {
+                throw new ArgumentException("Long break duration must be a non-negative integer.");
+            }
+            if (!int.TryParse(RID, out int RewardID) || RewardID < 0)
+            {
+                throw new ArgumentException("Reward ID must be a non-negative integer.");
+            }
+
+            int Progress = 0;
+            int RewardAmt = Duration / 25;
+            int TaskID = _akashicDAL.GetNextTaskID(userID);
 
             var task = new TaskData
             {
                 TaskID = TaskID,
-                Name = Name,
-                Description = Description,
+                Name = Name.Trim(),
+                Description = Description ?? string.Empty,
                 Duration = Duration,
                 BreakShort = BreakShort,
                 BreakLong = BreakLong,
@@ -98,15 +108,15 @@ namespace Business_Logic_Layer
 
         public int EditTask(int TaskID, string Name, string Description, int Duration, int BreakShort, int BreakLong, int Progress, int RewardID, int userID)
         {
-            if (Duration <= 0 && (BreakShort < 0 || BreakLong < 0) && RewardID < 0) { return -1; }// Invalid input values
+            if (TaskID <= 0 || string.IsNullOrWhiteSpace(Name) || Duration <= 0 || BreakShort < 0 || BreakLong < 0 || Progress < 0 || Progress > 100 || RewardID < 0) { return -1; }// Invalid input values
 
 
-            int RewardAmt = Duration / 25; // Calculate RewardAmt based on Duration (1 reward for every 25 minutes)
+            int RewardAmt = Duration; // Calculate RewardAmt based on Duration (1 reward for every 25 minutes)
             var task = new TaskData
             {
                 TaskID = TaskID,
-                Name = Name,
-                Description = Description,
+                Name = Name.Trim(),
+                Description = Description ?? string.Empty,
                 Duration = Duration,
                 BreakShort = BreakShort,
                 BreakLong = BreakLong,
@@ -130,10 +140,9 @@ namespace Business_Logic_Layer
 
         public bool AutoUpdateTask(int TaskID, int Progress, int userID)
         {
+            if (TaskID <= 0 || userID <= 0) { return false; }
             if (Progress > 100) { return false; } //something went wrong, progress should not exceed 100%
-            if(Progress < 0) { return false; } //something went wrong, progress should not be negative
-
-            if (Progress == 100) { return true; } // Task is already complete, no need to update
+            if (Progress < 0) { return false; } //something went wrong, progress should not be negative
 
             if (1 == _akashicDAL.AutoUpdateRecord(TaskID, Progress, userID)) { return true; }
             return false;

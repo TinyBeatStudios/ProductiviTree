@@ -236,6 +236,7 @@ namespace UI_Layer
                 }
 
                 _playerService.RecordFocusSession(userId, TotalSeconds / 60);
+                ((SiteMaster)Master).RefreshPlayerStatsPanel();
 
                 CompletedSessions++;
                 CycleSessions++;

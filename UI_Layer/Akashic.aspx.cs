@@ -15,31 +15,42 @@ namespace UI_Layer
     public partial class WebForm1 : System.Web.UI.Page
     {
         private readonly AkashicBLL _akashicBLL = new AkashicBLL();
-        public int userID = 1; // need to replace with actual user ID from session or authentication context
+        public int userID = 1;
         public int taskCount = 0;
+
+        private bool IsCreatingNewQuest
+        {
+            get { return ViewState["IsCreatingNewQuest"] as bool? ?? false; }
+            set { ViewState["IsCreatingNewQuest"] = value; }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            message.Text = ""; // Clear any previous messages
+            message.Text = "";
 
-            if (!IsPostBack)
+            if (Session["UserId"] == null || !int.TryParse(Session["UserId"].ToString(), out userID))
             {
-                List<AkashicBLL.SimpleTask> taskNames = _akashicBLL.GetNames();
-
-                int tempCount = 10;
-
-                if (taskNames.Count < 10) { tempCount = taskNames.Count; }
-
-                var items = Enumerable.Range(1,tempCount).Select(i => new { Name = $"Task {i}: {taskNames[i - 1].Name}", taskID = taskNames[i - 1].TaskID }).ToList();
-
-                questList.DataSource = items;
-                questList.DataBind();
-
-                taskCount = tempCount;
+                message.Text = "Please log in before managing quests.";
+                message.Visible = true;
+                return;
             }
-            
 
-            userID = Convert.ToInt32(Session["UserId"]);
+            BindTaskList();
+        }
+
+        private void BindTaskList()
+        {
+            List<AkashicBLL.SimpleTask> taskNames = _akashicBLL.GetNames(userID);
+            var items = taskNames.Select(task => new
+            {
+                Name = $"Task {task.TaskID}: {task.Name}",
+                TaskID = task.TaskID
+            }).ToList();
+
+            questList.DataSource = items;
+            questList.DataBind();
+            taskCount = taskNames.Count;
+            UpList.Update();
         }
 
         protected void QuestList_ItemCommand(object sender, RepeaterCommandEventArgs e) // For Task List: uses a repeater with command function
@@ -60,8 +71,9 @@ namespace UI_Layer
                 Short.Text = $@"{data.BreakShort}";
                 Long.Text = $@"{data.BreakLong}";
                 Reward.Text = $@"{data.RewardAmt}";
-                RewardAmount.Text = Convert.ToString(Convert.ToInt16(Duration.Text) / 25);
+                RewardAmount.Text = Convert.ToString(data.Duration / 25);
                 QuestID.Text = Convert.ToString(id); // Store the TaskID for later use
+                IsCreatingNewQuest = false;
 
                 UpDetails.Update(); // Update the UpdatePanel to reflect changes
             }
@@ -79,7 +91,8 @@ namespace UI_Layer
             editShort.Text = "0";
             editLong.Text = "0";
             editReward.Text = "0";
-            QuestID.Text = Convert.ToString(taskCount + 1);
+            QuestID.Text = "";
+            IsCreatingNewQuest = true;
         }
 
         protected void Switch_Click(object sender, EventArgs e) // For Edit/View Quest
@@ -124,11 +137,15 @@ namespace UI_Layer
                 Reward.Text = "Coins"; // for temp, only accepts Coins as type of currency. Will add more types later on to RewardID in the future.
                 // Reward.Text = editReward.Text;
 
-                if (string.IsNullOrEmpty(Duration.Text) || !int.TryParse(Duration.Text, out _)) // Check if Duration is empty or not a valid integer
+                if (!int.TryParse(Duration.Text, out int duration) || duration <= 0)
                 {
-                    message.Text = "Please enter a valid duration";
+                    message.Text = "Please enter a valid duration greater than 0";
                     message.Visible = true;
-                }else { RewardAmount.Text = Convert.ToString(Convert.ToInt16(Duration.Text)/25); }
+                }
+                else
+                {
+                    RewardAmount.Text = Convert.ToString(duration / 25);
+                }
                 
 
 
@@ -157,40 +174,101 @@ namespace UI_Layer
 
             if (!editTitle.Visible) { Switch_Click(sender, e); } // Switch to edit mode if currently in view mode
 
-            if (editTitle.Text == null || editTitle.Text.Trim() == "")
-               {
-                message.Text = message.Text + "Please enter a quest name";
-                return; // Do not save if the title is empty
-            } else if (editDuration.Text == null || editDuration.Text.Trim() == "")
+            if (string.IsNullOrWhiteSpace(editTitle.Text))
             {
-                message.Text = message.Text + "Please enter a duration";
-                return; // Do not save if the duration is empty
+                message.Text = "Please enter a quest name";
+                message.Visible = true;
+                return;
             }
 
+            int taskID = 0;
+            if (!IsCreatingNewQuest && (!int.TryParse(QuestID.Text, out taskID) || taskID <= 0))
+            {
+                message.Text = "Please select or create a quest before saving";
+                message.Visible = true;
+                return;
+            }
+
+            if (!int.TryParse(editDuration.Text, out int duration) || duration <= 0)
+            {
+                message.Text = "Please enter a valid duration greater than 0";
+                message.Visible = true;
+                return;
+            }
+
+            if (!int.TryParse(editShort.Text, out int breakShort) || breakShort < 0)
+            {
+                message.Text = "Please enter a valid non-negative short break duration";
+                message.Visible = true;
+                return;
+            }
+
+            if (!int.TryParse(editLong.Text, out int breakLong) || breakLong < 0)
+            {
+                message.Text = "Please enter a valid non-negative long break duration";
+                message.Visible = true;
+                return;
+            }
+
+            if (IsCreatingNewQuest)
+            {
+                try
+                {
+                    bool created = _akashicBLL.InsertTask(
+                        editTitle.Text,
+                        editDescription.Text,
+                        duration.ToString(),
+                        breakShort.ToString(),
+                        breakLong.ToString(),
+                        "1",
+                        userID);
+
+                    if (created)
+                    {
+                        IsCreatingNewQuest = false;
+                        message.Text = "Quest created successfully.";
+                        message.Visible = true;
+                        BindTaskList();
+                    }
+                }
+                catch (ArgumentException ex)
+                {
+                    message.Text = ex.Message;
+                    message.Visible = true;
+                }
+                return;
+            }
+
+            TaskView existing = _akashicBLL.GetRec(taskID, userID);
             int check = _akashicBLL.EditTask(
-                TaskID: Convert.ToInt32(QuestID.Text),
+                TaskID: taskID,
                 Name: editTitle.Text,
                 Description: editDescription.Text,
-                Duration: int.Parse(editDuration.Text),
-                BreakShort: int.Parse(editShort.Text),
-                BreakLong: int.Parse(editLong.Text),
-                Progress: 0, // Assuming progress is reset on save
-                RewardID: 1, // Assuming a default RewardID for now
+                Duration: duration,
+                BreakShort: breakShort,
+                BreakLong: breakLong,
+                Progress: existing.Progress,
+                RewardID: 1,
                 userID: userID
                 );
 
             if (check == 1) { message.Text = "Something happened in the database"; message.Visible = true; }
             if (check == -1) { message.Text = "Invalid input values. Duration must be greater than 0, and other values must be non-negative."; message.Visible = true; }
+            if (check == 0) { message.Text = "Quest updated successfully."; message.Visible = true; }
 
-            // Refresh the quest list to reflect the deletion
-            Page_Load(sender, e); // Rebind the quest list to reflect the deletion
+            BindTaskList();
         }
 
         protected void Delete_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(QuestID.Text)) { message.Text = "Please select a quest to delete."; return; }
-             
-            int check = _akashicBLL.DeleteTask(Convert.ToInt32(QuestID.Text), userID);
+            if (!int.TryParse(QuestID.Text, out int taskID) || taskID <= 0)
+            {
+                message.Text = "Please select a quest to delete.";
+                message.Visible = true;
+                return;
+            }
+
+            int check = _akashicBLL.DeleteTask(taskID, userID);
             if (check == 0)
             {
                 // Refresh the quest list to reflect the deletion

@@ -32,7 +32,7 @@ namespace Data_Access_Layer
         public int CreateUser(string username, string email, string passwordHash)
         {
             using (var connection = new SqlConnection(connectionString))
-            using (var command = new SqlCommand(@"INSERT INTO Users (Username, Email, Passwordhash, Currency) OUTPUT INSERTED.UserId VALUES (@Username, @Email, @PasswordHash, 200)", connection))
+            using (var command = new SqlCommand(@"INSERT INTO Users (Username, Email, Passwordhash, Currency) OUTPUT INSERTED.UserId VALUES (@Username, @Email, @PasswordHash, 0)", connection))
             {
                 command.Parameters.AddWithValue("@Username", username);
                 command.Parameters.AddWithValue("@Email", email);

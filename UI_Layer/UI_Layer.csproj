@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="'$(MSBuildRuntimeType)' != 'Core' and Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -122,6 +122,7 @@
     <Content Include="Images\Backgrounds\Background.png" />
     <Content Include="Images\Backgrounds\CherryBackground.png" />
     <Content Include="Images\Backgrounds\DarkBG.png" />
+    <Content Include="Images\Backgrounds\OceanBG.png" />
     <Content Include="Images\Pomodoro\seed.png" />
     <Content Include="Images\Pomodoro\sprout1.png" />
     <Content Include="Images\Pomodoro\sprout2.png" />
@@ -199,6 +200,7 @@
     <Content Include="Themes\default.css" />
     <Content Include="Themes\cherry-blossom.css" />
     <Content Include="Themes\dark-green.css" />
+    <Content Include="Themes\ocean-blue.css" />
     <Content Include="Hats\default-hat.css" />
     <Content Include="Hats\top-hat.css" />
     <Content Include="ViewSwitcher.ascx" />
@@ -291,7 +293,13 @@
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
-    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">18.0</VisualStudioVersion>
+    <VS18CommunityToolsPath>$(ProgramFiles)\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VisualStudio\v18.0</VS18CommunityToolsPath>
+    <VS18ProfessionalToolsPath>$(ProgramFiles)\Microsoft Visual Studio\18\Professional\MSBuild\Microsoft\VisualStudio\v18.0</VS18ProfessionalToolsPath>
+    <VS18EnterpriseToolsPath>$(ProgramFiles)\Microsoft Visual Studio\18\Enterprise\MSBuild\Microsoft\VisualStudio\v18.0</VS18EnterpriseToolsPath>
+    <VSToolsPath Condition="'$(VSToolsPath)' == '' and Exists('$(VS18CommunityToolsPath)\WebApplications\Microsoft.WebApplication.targets')">$(VS18CommunityToolsPath)</VSToolsPath>
+    <VSToolsPath Condition="'$(VSToolsPath)' == '' and Exists('$(VS18ProfessionalToolsPath)\WebApplications\Microsoft.WebApplication.targets')">$(VS18ProfessionalToolsPath)</VSToolsPath>
+    <VSToolsPath Condition="'$(VSToolsPath)' == '' and Exists('$(VS18EnterpriseToolsPath)\WebApplications\Microsoft.WebApplication.targets')">$(VS18EnterpriseToolsPath)</VSToolsPath>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />

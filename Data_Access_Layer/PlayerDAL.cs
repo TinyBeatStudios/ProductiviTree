@@ -21,6 +21,8 @@ namespace Data_Access_Layer
     {
         private readonly string ConnStr = ConfigurationManager.ConnectionStrings["TestDatabase"].ConnectionString;
 
+        public int rewardAmt = 100;
+
         public PlayerStats GetPlayerStats(int userId)
         {
             using (var conn = new SqlConnection(ConnStr))
@@ -51,10 +53,11 @@ namespace Data_Access_Layer
         {
             using (var conn = new SqlConnection(ConnStr))
             using (var cmd = new SqlCommand(
-                "UPDATE dbo.USERS SET TotalStudyMinutes = TotalStudyMinutes + @Minutes, CompletedFocusSessions = CompletedFocusSessions + 1 WHERE UserId = @UserId", conn))
+                "UPDATE dbo.USERS SET TotalStudyMinutes = TotalStudyMinutes + @Minutes, CompletedFocusSessions = CompletedFocusSessions + 1, Currency = Currency + @RewardAmt, LifetimeCurrency = LifetimeCurrency + @RewardAmt WHERE UserId = @UserId", conn))
             {
                 cmd.Parameters.AddWithValue("@UserId", userId);
                 cmd.Parameters.AddWithValue("@Minutes", minutes);
+                cmd.Parameters.AddWithValue("@RewardAmt", rewardAmt);
                 conn.Open();
 
                 return cmd.ExecuteNonQuery();

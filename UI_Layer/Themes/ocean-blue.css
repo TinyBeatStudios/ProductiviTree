@@ -1,0 +1,48 @@
+:root {
+    --page-background: #E8F6FC;
+    --page-background-end: #D6EDF7;
+    --text-primary: #24566D;
+    --text-muted: #52788A;
+    --surface: #F7FCFE;
+    --surface-muted: #DDEFF6;
+    --surface-soft: #EAF6FA;
+    --surface-highlight: #D9EEF6;
+    --surface-base: #F0F9FC;
+    --border: #C5E1EC;
+    --border-soft: #D4E9F0;
+    --accent: #62B6D1;
+    --accent-strong: #318EAF;
+    --progress-track: #D2E8F0;
+    --input-background: #FFFFFF;
+    --input-border: #B8D9E5;
+    --button-primary: #28718D;
+    --button-primary-hover: #205C73;
+    --button-primary-text: #FFFFFF;
+    --button-warning: #DDEFF4;
+    --button-warning-border: #BFDDE7;
+    --button-warning-hover: #CCE6EE;
+    --button-warning-text: #24566D;
+    --button-danger: #F1E4DE;
+    --button-danger-border: #E3C9BD;
+    --button-danger-hover: #EAD6CC;
+    --button-danger-text: #704B3E;
+    --navbar-background: #28718D;
+    --panel-shadow: rgba(36, 86, 109, 0.08);
+    --focus-shadow: rgba(98, 182, 209, 0.25);
+    --page-background-image: url("../Images/Backgrounds/OceanBG.png");
+    --page-background-overlay-start: rgba(232, 246, 252, 0.55);
+    --page-background-overlay-end: rgba(214, 237, 247, 0.55);
+}
+
+.form-control {
+    background-color: var(--input-background);
+    border-color: var(--input-border);
+    color: var(--text-primary);
+}
+
+.form-control:focus {
+    background-color: var(--input-background);
+    border-color: var(--accent);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.25rem var(--focus-shadow);
+}

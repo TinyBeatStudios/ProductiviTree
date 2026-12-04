@@ -30,6 +30,11 @@ namespace UI_Layer
 
         }
 
+        public void RefreshPlayerStatsPanel()
+        {
+            upPlayerStats.Update();
+        }
+
         protected void Page_PreRender(object sender, EventArgs e)
         {
             string currentPage = Page.AppRelativeVirtualPath;
@@ -76,19 +81,14 @@ namespace UI_Layer
 
         }
 
-        //private void ApplyDropAnimation()
-        //{
-        //    if (Session["drop"] != null && Session["drop"].ToString() == "true")
-        //    {
-        //        QuestBookImage.CssClass += "drop";
-        //        Session.Remove("drop");
-        //    }
-        //}
+        protected void LogoutButton_Click(object sender, EventArgs e)
+        {
+            System.Web.Security.FormsAuthentication.SignOut();
+            Session.Clear();
+            Session.Abandon();
 
-        //protected void QuestBookImage_Click(object sender, EventArgs e)
-        //{
-        //    ApplyDropAnimation();
-        //    Response.Redirect("~/Akashic.aspx");
-        //}
+            Response.Redirect("~/Login.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+        }
     }
 }
